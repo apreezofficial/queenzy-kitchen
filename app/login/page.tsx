@@ -34,14 +34,14 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-gradient-to-b from-night via-forest-deep to-forest px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-night px-4 py-10">
       <div className="nb nb-shadow pop w-full max-w-sm bg-white p-7">
         <Link href="/" aria-label="Back to the home page"><Logo dark /></Link>
-        <h1 className="mt-6 text-2xl font-extrabold tracking-tight">Sign in</h1>
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight">Sign in</h1>
         <p className="mt-1 text-sm font-medium text-ink/60">Staff sign in. Open the POS, kitchen and orders.</p>
         {demo ? (
           <div className="mt-5 rounded-2xl bg-butter p-4 text-sm font-semibold">
-            This copy is running in demo mode, so there is no sign-in. <Link href="/dashboard" className="font-extrabold underline">Open the dashboard</Link>.
+            This copy is running in demo mode, so there is no sign-in. <Link href="/dashboard" className="font-semibold underline">Open the dashboard</Link>.
           </div>
         ) : (
           <form onSubmit={submit} className="mt-5 space-y-3">
@@ -51,7 +51,7 @@ function LoginForm() {
             <button disabled={busy || !email || !password} className="btn btn-green w-full !py-3.5" data-sound="off"><LogIn size={16} /> {busy ? "Signing in…" : "Sign in"}</button>
           </form>
         )}
-        <p className="mt-5 text-center text-sm font-medium text-ink/60">Accounts are created by the owner. <Link href="/" className="font-extrabold text-forest underline">Back to the website</Link></p>
+        <p className="mt-5 text-center text-sm font-medium text-ink/60">Accounts are created by the owner. <Link href="/" className="font-semibold text-forest underline">Back to the website</Link></p>
       </div>
     </div>
   );

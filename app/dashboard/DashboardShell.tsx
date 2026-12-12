@@ -46,7 +46,7 @@ function useActiveOrders(slug: string) {
 
 function Badge({ n }: { n: number }) {
   if (!n) return null;
-  return <span key={n} aria-label={`${n} active orders`} className="pop ml-auto flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-ink bg-tangerine px-1.5 text-xs font-extrabold text-white">{n}</span>;
+  return <span key={n} aria-label={`${n} active orders`} className="pop ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1.5 text-[11px] font-bold text-ink">{n}</span>;
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -82,46 +82,47 @@ function Shell({ children }: { children: React.ReactNode }) {
     router.replace(laravel ? "/login" : "/");
   }
 
-  if (!canOpen) return <div className="flex h-dvh items-center justify-center bg-cream font-bold text-ink/50">Loading…</div>;
+  if (!canOpen) return <div className="flex h-dvh items-center justify-center bg-canvas font-semibold text-ink/50">Loading…</div>;
 
   return (
-    <div className="flex h-dvh bg-cream text-ink print:block print:h-auto">
-      <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r-2 border-ink bg-white p-5 md:flex print:hidden">
-        <Link href="/" aria-label="Queenzy's Kitchen home"><Logo dark /></Link>
-        <p className="mb-2 mt-9 px-3 text-[10px] font-extrabold uppercase tracking-widest text-ink/40">Workspace</p>
-        <nav className="space-y-1.5">
+    <div className="flex h-dvh bg-canvas text-ink print:block print:h-auto">
+      <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto bg-night p-4 text-white md:flex print:hidden">
+        <Link href="/" aria-label="Queenzy's Kitchen home" className="px-2 pt-2"><Logo /></Link>
+        <p className="mb-2 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">Workspace</p>
+        <nav className="space-y-0.5">
           {items.map(([href, label, Icon]) => {
             const on = path === href;
             return (
-              <Link key={href} href={href} className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-sm font-bold transition ${on ? "border-ink bg-butter shadow-[3px_3px_0_#0b130f]" : "border-transparent text-ink/60 hover:bg-cream hover:text-ink"}`}>
-                <Icon size={18} /> {label}
+              <Link key={href} href={href} className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${on ? "bg-white/[.09] text-white" : "text-white/60 hover:bg-white/[.05] hover:text-white"}`}>
+                {on && <span className="absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold" />}
+                <Icon size={18} className={on ? "text-gold" : "text-white/45 group-hover:text-white/70"} /> {label}
                 {href === "/dashboard/kitchen" && <Badge n={active} />}
               </Link>
             );
           })}
         </nav>
-        <div className="mt-auto space-y-3 pt-6">
-          <Link href={`/s/${business.slug}`} target="_blank" className="flex items-center justify-between rounded-2xl border-2 border-ink bg-sun px-4 py-3 text-sm font-extrabold transition hover:-translate-y-0.5">
-            View live store <ExternalLink size={15} />
+        <div className="mt-auto space-y-2.5 pt-6">
+          <Link href={`/s/${business.slug}`} target="_blank" className="flex items-center justify-between rounded-xl border border-white/15 px-3.5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-white/[.07]">
+            View live store <ExternalLink size={15} className="text-gold" />
           </Link>
-          <div className="flex items-center gap-3 rounded-2xl bg-cream p-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-tangerine font-extrabold text-white">{user.name[0]?.toUpperCase()}</span>
-            <div className="min-w-0 flex-1 leading-tight"><p className="truncate text-sm font-extrabold">{user.name}</p><p className="truncate text-xs font-medium capitalize text-ink/50">{user.role} · {business.name}</p></div>
-            <SoundToggle className="!h-9 !w-9" />
+          <div className="flex items-center gap-3 rounded-xl bg-white/[.06] p-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink">{user.name[0]?.toUpperCase()}</span>
+            <div className="min-w-0 flex-1 leading-tight"><p className="truncate text-sm font-semibold">{user.name}</p><p className="truncate text-xs capitalize text-white/50">{user.role}</p></div>
+            <SoundToggle dark className="!h-8 !w-8" />
           </div>
           {perm === "default" && (
-            <button onClick={async () => { const p = await enableNotifications(); setPerm(p); if (p === "granted") void startBeams(business.slug); }} className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-white px-3 py-2 text-xs font-extrabold transition hover:-translate-y-0.5"><BellRing size={14} /> Turn on order alerts</button>
+            <button onClick={async () => { const p = await enableNotifications(); setPerm(p); if (p === "granted") void startBeams(business.slug); }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-xs font-medium text-white/80 transition hover:bg-white/[.07]"><BellRing size={14} className="text-gold" /> Turn on order alerts</button>
           )}
-          <button onClick={signOut} className="flex w-full items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold text-ink/55 transition hover:bg-cream hover:text-ink"><LogOut size={14} /> Sign out</button>
+          <button onClick={signOut} className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-white/45 transition hover:bg-white/[.05] hover:text-white"><LogOut size={14} /> Sign out</button>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col print:block">
-        <div className="flex items-center gap-2 overflow-x-auto border-b-2 border-ink bg-white p-2 md:hidden print:hidden">
+        <div className="flex items-center gap-1.5 overflow-x-auto bg-night p-2 md:hidden print:hidden">
           {items.map(([href, label]) => (
-            <Link key={href} href={href} className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-bold ${path === href ? "border-ink bg-butter" : "border-transparent text-ink/60"}`}>{label}{href === "/dashboard/kitchen" && active > 0 && <span className="ml-1.5 rounded-full bg-tangerine px-1.5 text-[11px] font-extrabold text-white">{active}</span>}</Link>
+            <Link key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${path === href ? "bg-gold text-ink" : "text-white/65"}`}>{label}{href === "/dashboard/kitchen" && active > 0 && <span className="ml-1.5 rounded-full bg-white/20 px-1.5 text-[11px] font-bold">{active}</span>}</Link>
           ))}
-          <SoundToggle className="ml-auto !h-9 !w-9 shrink-0" />
-          <button onClick={signOut} aria-label="Sign out" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/55"><LogOut size={16} /></button>
+          <SoundToggle dark className="ml-auto !h-9 !w-9 shrink-0" />
+          <button onClick={signOut} aria-label="Sign out" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60"><LogOut size={16} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto print:overflow-visible">{children}</div>
       </div>

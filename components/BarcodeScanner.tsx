@@ -107,16 +107,16 @@ export default function BarcodeScanner({ onScan, onClose }: Props) {
       <div className="pop flex max-h-[96dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-white sm:rounded-[2rem]">
         <div className="flex items-center gap-2 px-5 pt-4">
           <ScanBarcode size={18} />
-          <h2 className="mr-auto text-lg font-extrabold">Scan barcode</h2>
-          {count > 0 && <span key={count} className="pop rounded-full bg-forest px-2.5 py-0.5 text-xs font-extrabold text-white">{count} added</span>}
+          <h2 className="mr-auto text-lg font-semibold">Scan barcode</h2>
+          {count > 0 && <span key={count} className="pop rounded-full bg-forest px-2.5 py-0.5 text-xs font-semibold text-white">{count} added</span>}
           <button data-sound="off" onClick={onClose} aria-label="Close scanner" className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100"><X size={16} /></button>
         </div>
 
-        <div className="relative mx-5 mt-3 aspect-[4/3] overflow-hidden rounded-2xl border-2 border-ink bg-night">
+        <div className="relative mx-5 mt-3 aspect-[4/3] overflow-hidden rounded-2xl border border-ink/15 bg-night">
           <video ref={video} muted playsInline className="h-full w-full object-cover" aria-label="Camera preview" />
           {ready && (
             <>
-              <div className="pointer-events-none absolute inset-x-[12%] inset-y-[26%] rounded-xl border-2 border-sun/90 shadow-[0_0_0_999px_rgba(11,19,15,.45)]" />
+              <div className="pointer-events-none absolute inset-x-[12%] inset-y-[26%] rounded-xl border border-sun/90 shadow-[0_0_0_999px_rgba(11,19,15,.45)]" />
               <div className="pointer-events-none absolute inset-x-[12%] top-1/2 h-0.5 animate-pulse bg-tangerine" />
             </>
           )}
@@ -125,7 +125,7 @@ export default function BarcodeScanner({ onScan, onClose }: Props) {
         </div>
 
         <div className="px-5 pt-3">
-          <p aria-live="polite" className={`flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 text-sm font-extrabold ${result ? (result.ok ? "pop bg-mint" : "pop bg-blush") : "bg-cream text-ink/60"}`} key={result?.n ?? "idle"}>
+          <p aria-live="polite" className={`flex min-h-[44px] items-center gap-2 rounded-xl border border-ink/15 px-3 py-2 text-sm font-semibold ${result ? (result.ok ? "pop bg-mint" : "pop bg-blush") : "bg-canvas text-ink/60"}`} key={result?.n ?? "idle"}>
             {result ? <>{result.ok ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}{result.label}</> : "Point the camera at a barcode. Each scan is added to the order."}
           </p>
         </div>

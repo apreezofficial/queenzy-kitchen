@@ -34,20 +34,20 @@ export default function Reports() {
   }
 
   const card = "nb bg-white p-5 !rounded-2xl";
-  const row = (l: string, v: string, strong = false) => <div className={`flex justify-between py-1 text-sm ${strong ? "font-extrabold" : "font-semibold text-ink/70"}`}><span>{l}</span><span>{v}</span></div>;
+  const row = (l: string, v: string, strong = false) => <div className={`flex justify-between py-1 text-sm ${strong ? "font-semibold" : "font-semibold text-ink/70"}`}><span>{l}</span><span>{v}</span></div>;
 
   return (
     <div className="p-4 sm:p-7">
       <div className="flex flex-wrap items-center gap-3 print:hidden">
-        <div className="mr-auto"><h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Shift &amp; reports</h1><p className="mt-1 text-sm font-medium text-ink/60">Open a shift to take cash. The X-report is a snapshot and never closes the shift.</p></div>
+        <div className="mr-auto"><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Shift &amp; reports</h1><p className="mt-1 text-sm font-medium text-ink/60">Open a shift to take cash. The X-report is a snapshot and never closes the shift.</p></div>
         <button onClick={load} className="btn btn-white btn-sm"><RefreshCw size={14} /> Refresh</button>
         <button onClick={() => window.print()} className="btn btn-green btn-sm"><Printer size={14} /> Print X-report</button>
       </div>
-      {err && <p className="pop mt-4 flex items-center gap-2 rounded-xl border-2 border-ink bg-blush px-3 py-2 text-sm font-bold print:hidden"><AlertCircle size={15} /> {err}</p>}
+      {err && <p className="pop mt-4 flex items-center gap-2 rounded-xl border border-ink/15 bg-blush px-3 py-2 text-sm font-bold print:hidden"><AlertCircle size={15} /> {err}</p>}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <section id="shift" className={`${card} print:hidden`}>
-          <h2 className="flex items-center gap-2 font-extrabold"><Wallet size={17} /> Cash shift</h2>
+          <h2 className="flex items-center gap-2 font-semibold"><Wallet size={17} /> Cash shift</h2>
           {!shift ? (
             <div className="mt-3">
               <p className="text-sm font-medium text-ink/60">No shift is open, so cash sales are switched off. Count the drawer and enter the opening float.</p>
@@ -61,9 +61,9 @@ export default function Reports() {
               <p className="text-xs font-semibold text-ink/50">{shift.id} · opened {new Date(shift.openedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
               <div className="mt-2">{row("Opening float", g(shift.floatMinor))}{row("Cash sales", g(shift.cashSalesMinor))}{row("Expected in drawer", g(shift.expectedMinor), true)}</div>
 
-              <h3 className="mt-4 text-[11px] font-extrabold uppercase tracking-widest text-ink/45">Cash in / out</h3>
+              <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-ink/45">Cash in / out</h3>
               <div className="mt-2 grid grid-cols-[auto_1fr_1fr_auto] gap-2">
-                <div className="grid grid-cols-2 gap-0.5 rounded-xl bg-cream p-0.5 ring-1 ring-ink/30">
+                <div className="grid grid-cols-2 gap-0.5 rounded-xl bg-canvas p-0.5 ring-1 ring-ink/30">
                   {(["in", "out"] as const).map((k) => <button key={k} onClick={() => setF({ ...f, moveType: k })} aria-label={`Cash ${k}`} className={`flex items-center justify-center rounded-lg px-2 ${f.moveType === k ? "bg-ink text-white" : ""}`}>{k === "in" ? <ArrowDownToLine size={14} /> : <ArrowUpFromLine size={14} />}</button>)}
                 </div>
                 <input value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value.replace(/[^\d.]/g, "") })} inputMode="decimal" placeholder="Amount" aria-label="Cash movement amount" className="field !rounded-xl !py-2 text-sm" />
@@ -72,7 +72,7 @@ export default function Reports() {
               </div>
               {shift.moves.length > 0 && <ul className="mt-2 space-y-0.5 text-xs font-semibold text-ink/60">{shift.moves.map((m, i) => <li key={i}>{m.type === "in" ? "+" : "−"} {g(m.amountMinor)} · {m.reason}</li>)}</ul>}
 
-              <h3 className="mt-5 text-[11px] font-extrabold uppercase tracking-widest text-ink/45">Close shift (manager)</h3>
+              <h3 className="mt-5 text-[11px] font-semibold uppercase tracking-widest text-ink/45">Close shift (manager)</h3>
               <div className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2">
                 <input value={f.counted} onChange={(e) => setF({ ...f, counted: e.target.value.replace(/[^\d.]/g, "") })} inputMode="decimal" placeholder="Counted cash" aria-label="Counted cash" className="field !rounded-xl !py-2 text-sm" />
                 <input type="password" value={f.pin} onChange={(e) => setF({ ...f, pin: e.target.value })} placeholder="Manager PIN" aria-label="Manager PIN" className="field !rounded-xl !py-2 text-sm" />
@@ -81,25 +81,25 @@ export default function Reports() {
             </div>
           )}
           {history.length > 0 && (
-            <div className="mt-5 border-t-2 border-dashed border-ink/20 pt-3">
-              <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-ink/45">Recent shifts</h3>
+            <div className="mt-5 border-t border-dashed border-ink/20 pt-3">
+              <h3 className="text-[11px] font-semibold uppercase tracking-widest text-ink/45">Recent shifts</h3>
               <ul className="mt-2 space-y-1 text-xs font-semibold text-ink/65">{history.map((h) => <li key={h.id}>{h.id} · counted {g(h.countedMinor)} · variance <b className={h.varianceMinor === 0 ? "text-forest" : "text-red-600"}>{h.varianceMinor >= 0 ? "+" : "−"}{g(Math.abs(h.varianceMinor))}</b></li>)}</ul>
             </div>
           )}
         </section>
 
         <section className={card} aria-label="X-report">
-          <h2 className="font-extrabold">X-report <span className="ml-1 rounded-full bg-butter px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">snapshot · shift stays open</span></h2>
+          <h2 className="font-semibold">X-report <span className="ml-1 rounded-full bg-butter px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">snapshot · shift stays open</span></h2>
           {x && (
             <>
               <p className="mt-1 text-xs font-semibold text-ink/50">{x.shiftId ?? "Today (no shift open)"} · since {new Date(x.since).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · generated {new Date(x.generatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
               <div className="mt-3">
                 {row("Gross sales", g(x.grossMinor))}{row("Discounts & points", `− ${g(x.discountsMinor)}`)}{row("Refunds", `− ${g(x.refundsMinor)}`)}{row(`Tax (${x.taxNote})`, g(x.taxMinor))}
-                <div className="my-2 border-t-2 border-dashed border-ink/20" />{row("Net sales", g(x.netMinor), true)}{row("Transactions", String(x.transactions))}
+                <div className="my-2 border-t border-dashed border-ink/20" />{row("Net sales", g(x.netMinor), true)}{row("Transactions", String(x.transactions))}
               </div>
-              <h3 className="mt-4 text-[11px] font-extrabold uppercase tracking-widest text-ink/45">By payment method (net of refunds)</h3>
+              <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-ink/45">By payment method (net of refunds)</h3>
               <div className="mt-1">{row("Cash", g(x.byMethodMinor.cash))}{row("Mobile money", g(x.byMethodMinor.momo))}{row("Card", g(x.byMethodMinor.card))}</div>
-              {x.drawer && (<><h3 className="mt-4 text-[11px] font-extrabold uppercase tracking-widest text-ink/45">Drawer</h3><div className="mt-1">{row("Float", g(x.drawer.floatMinor))}{row("Cash sales", g(x.drawer.cashSalesMinor))}{row("Cash in/out", g(x.drawer.moves.reduce((n, m) => n + (m.type === "in" ? m.amountMinor : -m.amountMinor), 0)))}{row("Expected drawer", g(x.drawer.expectedMinor), true)}</div></>)}
+              {x.drawer && (<><h3 className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-ink/45">Drawer</h3><div className="mt-1">{row("Float", g(x.drawer.floatMinor))}{row("Cash sales", g(x.drawer.cashSalesMinor))}{row("Cash in/out", g(x.drawer.moves.reduce((n, m) => n + (m.type === "in" ? m.amountMinor : -m.amountMinor), 0)))}{row("Expected drawer", g(x.drawer.expectedMinor), true)}</div></>)}
             </>
           )}
         </section>

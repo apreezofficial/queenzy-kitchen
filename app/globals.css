@@ -11,14 +11,16 @@
   --color-gold: #f5c518;
   --color-gold-light: #fcec87;
   --color-gold-deep: #b8860b;
-  --color-butter: #fbe9a6;
+  --color-butter: #fbf0c4;
+  --color-canvas: #f2f4f1;
+  --color-line: rgba(6, 20, 13, 0.09);
   --color-cream: #fbf7ea;
   --color-silver: #ebe7e2;
-  --color-tangerine: #ff884d;
-  --color-lilac: #dcd5ff;
+  --color-tangerine: #f08a4b;
+  --color-lilac: #ebe8fb;
   --color-grape: #8c77ec;
-  --color-blush: #ffd1e2;
-  --color-sky: #b9d6ff;
+  --color-blush: #fde6ee;
+  --color-sky: #e2edfb;
   --color-night: #04170f;
   --color-night-2: #0a2418;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -41,32 +43,36 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
 ::selection { background: var(--color-sun); color: var(--color-ink); }
 
-/* Neo-brutal card: thick ink border + soft offset shadow */
-.nb { border: 2px solid var(--color-ink); border-radius: 28px; }
-.nb-shadow { box-shadow: 5px 5px 0 var(--color-ink); }
+/* Surfaces: white cards with a hairline border and a soft shadow. (Class names kept; the look is new.) */
+.nb { border: 1px solid var(--color-line); border-radius: 20px; box-shadow: 0 1px 2px rgba(6,20,13,.04), 0 10px 28px -16px rgba(6,20,13,.18); }
+.nb-shadow { box-shadow: 0 1px 2px rgba(6,20,13,.05), 0 18px 44px -20px rgba(6,20,13,.28); }
 .nb-lift { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-.nb-lift:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--color-ink); }
+.nb-lift:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(6,20,13,.05), 0 18px 36px -18px rgba(6,20,13,.3); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  border-radius: 999px; padding: .85rem 1.5rem; font-weight: 700; font-size: .95rem; line-height: 1;
-  border: 2px solid var(--color-ink); cursor: pointer; white-space: nowrap;
-  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s;
+  border-radius: 12px; padding: .8rem 1.25rem; font-weight: 600; font-size: .92rem; line-height: 1;
+  border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: background .18s, box-shadow .18s, transform .12s, border-color .18s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--color-ink); }
-.btn:active { transform: translateY(1px); box-shadow: none; }
-.btn:disabled { opacity: .55; pointer-events: none; }
+.btn:hover { box-shadow: 0 8px 18px -10px rgba(6,20,13,.45); }
+.btn:active { transform: scale(.98); box-shadow: none; }
+.btn:disabled { opacity: .5; pointer-events: none; }
 .btn-green { background: var(--color-forest); color: #fff; }
+.btn-green:hover { background: #0e5a38; }
 .btn-sun { background: var(--color-sun); color: var(--color-ink); }
-.btn-ink { background: var(--color-ink); color: #fff; }
-.btn-white { background: #fff; color: var(--color-ink); }
-.btn-sm { padding: .55rem 1rem; font-size: .8rem; }
+.btn-sun:hover { background: var(--color-gold-light); }
+.btn-ink { background: var(--color-night); color: #fff; }
+.btn-white { background: #fff; color: var(--color-ink); border-color: rgba(6,20,13,.14); }
+.btn-white:hover { background: #f7f8f6; }
+.btn-sm { padding: .55rem .9rem; font-size: .8rem; border-radius: 10px; }
 
 .field {
-  width: 100%; border: 2px solid var(--color-ink); border-radius: 16px; background: #fff;
-  padding: .8rem 1rem; font-size: .95rem; font-weight: 500; outline: none; transition: box-shadow .2s;
+  width: 100%; border: 1px solid rgba(6,20,13,.16); border-radius: 12px; background: #fff;
+  padding: .75rem .95rem; font-size: .95rem; font-weight: 500; outline: none; transition: box-shadow .2s, border-color .2s;
 }
-.field:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-leaf) 35%, transparent); }
+.field::placeholder { color: rgba(6,20,13,.38); }
+.field:focus { border-color: var(--color-forest); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 38%, transparent); }
 
 /* Motion */
 @keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }

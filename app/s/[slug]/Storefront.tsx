@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Crown } from "@/components/Logo";
 import { Plus, Search, ShoppingBag, Gift, ShieldCheck, Truck } from "lucide-react";
 import type { MenuItem, StoreSettings } from "@/lib/db";
 import { ghs, useCart } from "@/lib/cart";
@@ -33,7 +34,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
   const brand = store.primaryColor;
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-canvas">
       <header className="relative">
         <div className="h-52 bg-cover bg-center sm:h-64" style={{ backgroundImage: `url(${store.headerImage})` }} />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
@@ -41,14 +42,14 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
 
       <div className="relative mx-auto -mt-16 max-w-5xl px-4">
         <div className="nb nb-shadow flex flex-wrap items-center gap-4 bg-white p-4 sm:p-5">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-ink text-3xl font-extrabold text-white" style={{ background: brand }}>
-            {store.logo ? <img src={store.logo} alt="" className="h-full w-full object-cover" /> : store.name[0]}
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ink/15 text-3xl font-semibold text-white" style={{ background: brand }}>
+            {store.logo ? <img src={store.logo} alt="" className="h-full w-full object-cover" /> : <Crown size={36} />}
           </div>
           <div className="min-w-[9rem] flex-1">
-            <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest" style={{ color: brand }}>
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest" style={{ color: brand }}>
               <span className="pulse-ring inline-block h-2 w-2 rounded-full bg-leaf" /> Open for orders{tableInfo ? ` · Table ${tableInfo.table}` : ""}
             </p>
-            <h1 className={`text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl ${fonts[store.headingFont]}`}>{store.name}</h1>
+            <h1 className={`text-2xl font-semibold leading-tight tracking-tight sm:text-3xl ${fonts[store.headingFont]}`}>{store.name}</h1>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-ink/60">
               <span className="flex items-center gap-1"><Truck size={13} /> Pickup or delivery</span>
               <span className="flex items-center gap-1"><ShieldCheck size={13} /> MoMo &amp; card</span>
@@ -65,7 +66,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
 
       <main className="mx-auto max-w-5xl px-4 pb-32 pt-8">
         <div className="mb-5 flex flex-wrap items-center gap-3">
-          <h2 className={`mr-auto text-2xl font-extrabold tracking-tight ${fonts[store.headingFont]}`}>Our Menu</h2>
+          <h2 className={`mr-auto text-2xl font-semibold tracking-tight ${fonts[store.headingFont]}`}>Our Menu</h2>
           <div className="relative w-full sm:w-64">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search menu" className="field !rounded-full !py-2.5 !pl-10" />
@@ -76,7 +77,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
             <button
               key={c}
               onClick={() => setCat(c)}
-              className="shrink-0 rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5"
+              className="shrink-0 rounded-full border border-ink/15 px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5"
               style={cat === c ? { background: brand, color: "#fff" } : { background: "#fff" }}
             >
               {c}
@@ -94,14 +95,14 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
             >
               <div className="relative overflow-hidden">
                 <img src={m.image} alt={m.name} className="h-36 w-full object-cover transition duration-500 group-hover:scale-110 sm:h-44" />
-                <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white transition group-hover:rotate-90" style={{ color: brand }}>
+                <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white transition group-hover:rotate-90" style={{ color: brand }}>
                   <Plus size={18} strokeWidth={3} />
                 </span>
               </div>
               <div className="p-3.5">
-                <p className="truncate font-extrabold">{m.name}</p>
+                <p className="truncate font-semibold">{m.name}</p>
                 <p className="mt-0.5 line-clamp-1 text-xs font-medium text-ink/55">{m.description}</p>
-                <p className="mt-2 font-extrabold" style={{ color: brand }}>{ghs(m.price)}</p>
+                <p className="mt-2 font-semibold" style={{ color: brand }}>{ghs(m.price)}</p>
               </div>
             </button>
           ))}

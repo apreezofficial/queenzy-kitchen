@@ -41,13 +41,9 @@ export default function ProductModal({
         <div className="relative h-56 md:h-auto md:p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.image} alt={item.name} className="h-full w-full object-cover md:rounded-3xl" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 md:inset-x-6 md:bottom-6 md:rounded-b-3xl">
-            <p className="font-serif text-3xl italic leading-tight text-white">{item.name}</p>
-            <p className="mt-1 text-sm font-semibold text-white/80">{ghs(item.price)}</p>
-          </div>
         </div>
         <div className="flex max-h-[60vh] flex-col overflow-y-auto p-6 md:max-h-none md:p-8">
-          <h2 className="pr-10 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{item.name}</h2>
+          <h2 className="pr-10 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{item.name}</h2>
           <p className="mt-2 text-lg font-bold" style={{ color: brand }}>{ghs(item.price)}</p>
           <p className="mt-3 text-sm font-medium leading-relaxed text-ink/70">{item.description}</p>
 
@@ -76,7 +72,7 @@ export default function ProductModal({
           <div className="mt-auto pt-6">
             <div className="flex items-center justify-between rounded-full bg-neutral-100 p-1.5">
               <button data-sound="off" onClick={() => { play("tick"); setQty((q) => Math.max(1, q - 1)); }} className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition active:scale-90"><Minus size={16} /></button>
-              <span key={qty} className="pop font-extrabold">{qty}</span>
+              <span key={qty} className="pop font-semibold">{qty}</span>
               <button data-sound="off" onClick={() => { play("tick"); setQty((q) => q + 1); }} className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition active:scale-90"><Plus size={16} /></button>
             </div>
             <button data-sound="off" onClick={add} className="mt-3 w-full rounded-full bg-ink py-4 font-bold text-white transition hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0">
