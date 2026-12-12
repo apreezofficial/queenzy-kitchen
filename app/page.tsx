@@ -100,7 +100,7 @@ export default async function Home() {
 
         <div className="no-scrollbar mx-auto mt-14 flex max-w-6xl snap-x gap-4 overflow-x-auto px-5 pb-2 sm:justify-center">
           {HERO_CARDS.map((c, i) => (
-            <div key={c.tag} className="rise relative aspect-[3/4.3] w-44 shrink-0 snap-center overflow-hidden rounded-[28px] border-2 border-gold/50 sm:w-48" style={{ animationDelay: `${0.3 + i * 0.07}s`, transform: `translateY(${i % 2 ? 14 : 0}px)` }}>
+            <div key={c.tag} className="rise relative aspect-[3/4.3] w-44 shrink-0 snap-center overflow-hidden rounded-[28px] sm:w-48" style={{ animationDelay: `${0.3 + i * 0.07}s`, transform: `translateY(${i % 2 ? 14 : 0}px)` }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo(c.img, 500)} alt={c.tag} loading={i < 3 ? "eager" : "lazy"} className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent" />
@@ -117,15 +117,15 @@ export default async function Home() {
             <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-deep">From our kitchen</p>
             <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Hot, fresh and <span className="italic text-forest">made for you.</span></h2>
           </div>
-          <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-sm font-extrabold transition hover:bg-ink hover:text-white">Full menu <ArrowUpRight size={16} /></Link>
+          <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold transition hover:bg-ink hover:text-white">Full menu <ArrowUpRight size={16} /></Link>
         </div>
         {dishes.length > 0 ? (
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {dishes.map((d) => (
-              <Link key={d.id} href={ORDER_URL} className="group overflow-hidden rounded-3xl border-2 border-ink bg-white transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#06140d]">
+              <Link key={d.id} href={ORDER_URL} className="group overflow-hidden rounded-3xl bg-white card-soft transition hover:shadow-[6px_6px_0_#06140d]">
                 <div className="aspect-[4/3] overflow-hidden bg-mint">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={d.image} alt={d.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src={d.image} alt={d.name} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="flex items-start justify-between gap-3 p-5">
                   <div className="min-w-0">
@@ -170,14 +170,14 @@ export default async function Home() {
         <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Three taps to <span className="italic text-forest">dinner.</span></h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {STEPS.map((s) => (
-            <div key={s.n} className="rounded-3xl border-2 border-ink bg-white p-7 transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#06140d]">
+            <div key={s.n} className="rounded-3xl bg-white card-soft p-7 transition hover:shadow-[6px_6px_0_#06140d]">
               <span className="font-display text-5xl font-semibold italic text-gold-deep">{s.n}</span>
               <h3 className="mt-3 text-xl font-extrabold">{s.title}</h3>
               <p className="mt-2 text-sm font-medium leading-relaxed text-ink/65">{s.text}</p>
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-3xl border-2 border-ink bg-butter p-5 text-sm font-bold">
+        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-3xl bg-butter p-5 card-soft text-sm font-bold">
           <QrCode size={20} /> Dining with us? Scan the QR code on your table to order from your seat.
           <Smartphone size={20} className="ml-auto hidden sm:block" />
         </div>
@@ -212,16 +212,16 @@ export default async function Home() {
             {contact.map(({ icon: Icon, label, value, href }) => {
               const body = (
                 <>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-ink bg-gold"><Icon size={20} /></span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold"><Icon size={20} /></span>
                   <span className="mt-4 block text-xs font-extrabold uppercase tracking-widest text-ink/45">{label}</span>
                   <span className="mt-1 block break-words text-lg font-extrabold">{value}</span>
                 </>
               );
-              return href ? <a key={label} href={href} className="rounded-3xl border-2 border-ink bg-white p-6 transition hover:-translate-y-1 hover:shadow-[6px_6px_0_#06140d]">{body}</a> : <div key={label} className="rounded-3xl border-2 border-ink bg-white p-6">{body}</div>;
+              return href ? <a key={label} href={href} className="rounded-3xl bg-white card-soft p-6 transition hover:shadow-[6px_6px_0_#06140d]">{body}</a> : <div key={label} className="rounded-3xl bg-white card-soft p-6">{body}</div>;
             })}
           </div>
         )}
-        <div className="mt-10 flex flex-col items-center gap-5 rounded-[2rem] border-2 border-ink bg-forest px-6 py-12 text-center text-white">
+        <div className="mt-10 flex flex-col items-center gap-5 rounded-[2rem] bg-forest px-6 py-12 text-center text-white">
           <Crown size={44} />
           <h3 className="font-display text-3xl font-semibold sm:text-4xl">Hungry? <span className="gold-text italic">Order now.</span></h3>
           <p className="max-w-md text-sm font-medium text-silver/75">Pickup or delivery, mobile money or card. Your meal is made fresh as soon as you pay.</p>

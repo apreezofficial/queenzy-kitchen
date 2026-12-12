@@ -95,7 +95,7 @@ export default function OrderingDemo() {
   return (
     <div ref={root} onPointerDown={takeOver} className="relative mt-10">
       <div className="grid gap-5 lg:grid-cols-2">
-        <article className="overflow-hidden rounded-[2rem] border-2 border-ink bg-forest p-6 text-white sm:p-8">
+        <article className="overflow-hidden rounded-[2rem] bg-forest p-6 text-white sm:p-8">
           <div className="rounded-2xl bg-cream p-5 text-ink shadow-lg">
             <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest"><ShieldCheck size={15} /> Secure payment</p>
             <div className="mt-3 space-y-2 text-sm font-bold">
@@ -104,10 +104,10 @@ export default function OrderingDemo() {
               <div className="flex justify-between border-t-2 border-ink/10 pt-2 text-base font-extrabold"><span>Total</span><span>GH₵130.00</span></div>
             </div>
             <div className="mt-4 flex gap-2 text-xs font-extrabold">
-              <button ref={momoBtn} type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("momo")} aria-pressed={method === "momo"} className={`rounded-full border-2 border-ink px-3 py-1.5 transition ${method === "momo" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Mobile money</button>
-              <button type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("card")} aria-pressed={method === "card"} className={`rounded-full border-2 border-ink px-3 py-1.5 transition ${method === "card" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Card</button>
+              <button ref={momoBtn} type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("momo")} aria-pressed={method === "momo"} className={`rounded-full px-3 py-1.5 transition ${method === "momo" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Mobile money</button>
+              <button type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("card")} aria-pressed={method === "card"} className={`rounded-full px-3 py-1.5 transition ${method === "card" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Card</button>
             </div>
-            <button ref={payBtn} type="button" onClick={payNow} aria-disabled={!method || pay !== "idle"} className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink py-3 text-sm font-extrabold transition ${pay === "paid" ? "bg-leaf text-ink" : method ? "bg-ink text-white hover:bg-forest" : "bg-ink/10 text-ink/40"}`}>
+            <button ref={payBtn} type="button" onClick={payNow} aria-disabled={!method || pay !== "idle"} className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold transition ${pay === "paid" ? "bg-leaf text-ink" : method ? "bg-ink text-white hover:bg-forest" : "bg-ink/10 text-ink/40"}`}>
               {pay === "paying" ? <><Loader2 size={16} className="animate-spin" /> Confirming with your provider…</> : pay === "paid" ? <><Check size={16} /> Payment confirmed</> : <>Pay GH₵130.00</>}
             </button>
           </div>
@@ -115,7 +115,7 @@ export default function OrderingDemo() {
           <p className="mt-1 max-w-md text-sm font-medium text-silver/80">Mobile money or card, confirmed instantly. Your order goes to the kitchen the moment your payment is verified.</p>
         </article>
 
-        <article className="overflow-hidden rounded-[2rem] border-2 border-ink bg-gold p-6 sm:p-8">
+        <article className="overflow-hidden rounded-[2rem] bg-gold p-6 sm:p-8">
           <div ref={trackCard} className="rounded-2xl bg-cream p-5 shadow-lg">
             <p className="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-forest">
               <span className="flex items-center gap-2"><Truck size={15} /> Order #214</span>
@@ -127,7 +127,7 @@ export default function OrderingDemo() {
                 const now = step > 0 && step < 3 && step === i; // the step the kitchen is working on right now
                 return (
                   <li key={l} className="flex items-center gap-3">
-                    <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink transition-all duration-500 ${done ? "scale-100 bg-forest text-white" : now ? "bg-gold" : "bg-white text-ink/30"}`}>{done ? <Check size={14} /> : now ? <Loader2 size={13} className="animate-spin" /> : null}</span>
+                    <span className={`flex h-7 w-7 items-center justify-center rounded-full transition-all duration-500 ${done ? "scale-100 bg-forest text-white" : now ? "bg-gold" : "bg-white text-ink/30"}`}>{done ? <Check size={14} /> : now ? <Loader2 size={13} className="animate-spin" /> : null}</span>
                     <span className={`transition-colors duration-500 ${done || now ? "" : "text-ink/40"}`}>{l}</span>
                   </li>
                 );
@@ -150,7 +150,7 @@ export default function OrderingDemo() {
         </div>
       ) : (
         <div className="mt-4 flex justify-center">
-          <button type="button" onClick={replay} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-xs font-extrabold transition hover:bg-butter"><RotateCcw size={13} /> Replay the demo</button>
+          <button type="button" onClick={replay} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold transition hover:bg-butter"><RotateCcw size={13} /> Replay the demo</button>
         </div>
       )}
     </div>

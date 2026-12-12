@@ -260,7 +260,7 @@ export default function Terminal() {
       {/* toasts */}
       <div className="pointer-events-none fixed right-4 top-4 z-50 flex w-[min(92vw,360px)] flex-col gap-2">
         {toasts.map((t) => (
-          <div key={t.id} className={`pop pointer-events-auto flex items-start gap-2.5 rounded-2xl border border-ink/15 px-4 py-3 text-sm font-semibold shadow-md shadow-black/10 ${t.tone === "err" ? "bg-blush" : t.tone === "bell" ? "bg-sun" : "bg-leaf"}`}>
+          <div key={t.id} className={`pop pointer-events-auto flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold shadow-md shadow-black/10 ${t.tone === "err" ? "bg-blush" : t.tone === "bell" ? "bg-sun" : "bg-leaf"}`}>
             {t.tone === "bell" ? <BellRing size={16} className="mt-0.5 shrink-0" /> : t.tone === "err" ? <AlertCircle size={16} className="mt-0.5 shrink-0" /> : <Check size={16} strokeWidth={3} className="mt-0.5 shrink-0" />}
             <span className="flex-1">{t.text}</span>
             <button data-sound="off" aria-label="Dismiss" onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}><X size={14} /></button>
@@ -275,11 +275,11 @@ export default function Terminal() {
 
           {/* shift status: cash needs an open shift */}
           {shift ? (
-            <Link href="/dashboard/reports" title="Open shift. Tap for the X-report" className="flex items-center gap-1.5 rounded-full border border-ink/15 bg-mint px-3 py-1.5 text-[11px] font-semibold"><Wallet size={13} /> Shift open · drawer {ghs(shift.expectedMinor / 100)}</Link>
+            <Link href="/dashboard/reports" title="Open shift. Tap for the X-report" className="flex items-center gap-1.5 rounded-full bg-mint px-3 py-1.5 text-[11px] font-semibold"><Wallet size={13} /> Shift open · drawer {ghs(shift.expectedMinor / 100)}</Link>
           ) : shiftForm === null ? (
-            <button onClick={() => setShiftForm("")} className="flex items-center gap-1.5 rounded-full border border-ink/15 bg-butter px-3 py-1.5 text-[11px] font-semibold"><Wallet size={13} /> No shift · open to take cash</button>
+            <button onClick={() => setShiftForm("")} className="flex items-center gap-1.5 rounded-full bg-butter px-3 py-1.5 text-[11px] font-semibold"><Wallet size={13} /> No shift · open to take cash</button>
           ) : (
-            <div className="flex items-center gap-1 rounded-full border border-ink/15 bg-white p-1 pl-3 text-[11px] font-semibold">
+            <div className="flex items-center gap-1 rounded-full bg-white p-1 pl-3 text-[11px] font-semibold">
               Float GH₵
               <input autoFocus value={shiftForm} onChange={(e) => setShiftForm(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" placeholder="0" className="w-14 bg-transparent text-center outline-none" aria-label="Opening float" />
               <button onClick={openShift} className="rounded-full bg-forest px-3 py-1 text-white">Open</button>
@@ -287,13 +287,13 @@ export default function Terminal() {
             </div>
           )}
 
-          <div className="flex items-center gap-1 rounded-full border border-ink/15 bg-white p-1" role="group" aria-label="Menu grid columns">
+          <div className="flex items-center gap-1 rounded-full bg-white p-1" role="group" aria-label="Menu grid columns">
             <LayoutGrid size={14} className="ml-1.5 text-ink/50" />
             {COLS.map((n) => (
               <button key={n} data-sound="toggle" onClick={() => pickCols(n)} aria-label={`${n} columns`} aria-pressed={cols === n} className={`h-6 w-6 rounded-full text-[11px] font-semibold transition ${cols === n ? "bg-ink text-white" : "text-ink/60 hover:bg-canvas"}`}>{n}</button>
             ))}
           </div>
-          <button onClick={() => setScanning(true)} aria-label="Scan a barcode with the camera" className="flex w-full items-center justify-center gap-2 rounded-full border border-ink/15 bg-sun px-4 py-2 text-[13px] font-semibold transition hover:-translate-y-0.5 sm:w-auto"><ScanBarcode size={15} /> Scan barcode</button>
+          <button onClick={() => setScanning(true)} aria-label="Scan a barcode with the camera" className="flex w-full items-center justify-center gap-2 rounded-full bg-sun px-4 py-2 text-[13px] font-semibold transition sm:w-auto"><ScanBarcode size={15} /> Scan barcode</button>
           <div className="relative w-full sm:w-52">
             <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/40" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search dishes" className="field !rounded-full !py-2 !pl-9 !text-[13px]" />
@@ -323,7 +323,7 @@ export default function Terminal() {
             const Icon = CAT_ICON[c] ?? UtensilsCrossed;
             const n = c === "All" ? dishes.length : dishes.filter((d) => d.category === c).length;
             return (
-              <button key={c} onClick={() => setCat(c)} className={`flex shrink-0 items-center gap-2 rounded-xl border border-ink/15 px-2.5 py-1.5 text-left transition hover:-translate-y-0.5 ${cat === c ? "bg-sun shadow-md shadow-black/10" : "bg-white"}`}>
+              <button key={c} onClick={() => setCat(c)} className={`flex shrink-0 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left transition ${cat === c ? "bg-sun shadow-md shadow-black/10" : "bg-white"}`}>
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/70 ring-2 ring-ink"><Icon size={14} /></span>
                 <span><b className="block text-xs leading-tight">{c}</b><span className="text-[10px] font-semibold text-ink/55">{n} items</span></span>
               </button>
@@ -332,16 +332,16 @@ export default function Terminal() {
         </div>
 
         <div className={`mt-3 grid gap-2.5 ${cols ? "" : "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4"}`} style={cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined}>
-          {shown.map((m, i) => (
-            <div key={m.id} className="nb nb-lift group relative cursor-pointer overflow-hidden bg-white text-left !rounded-2xl" style={{ animation: `rise .5s ${Math.min(i, 8) * 0.04}s both` }} onClick={() => setOpen(m)}>
+          {shown.map((m) => (
+            <div key={m.id} className="nb nb-lift group relative cursor-pointer overflow-hidden bg-white text-left !rounded-2xl" onClick={() => setOpen(m)}>
               <div className="relative overflow-hidden">
-                <img src={m.image} alt={m.name} className="h-24 w-full object-cover transition duration-500 group-hover:scale-110 sm:h-[104px]" />
-                <span className="absolute left-2 top-2 rounded-full border border-ink/15 bg-white px-2 py-0.5 text-[11px] font-semibold">{ghs(m.price)}</span>
-                {inCart(m.id) > 0 && <span key={inCart(m.id)} className="pop absolute right-2 top-2 flex h-6 min-w-6 items-center justify-center rounded-full border border-ink/15 bg-forest px-1 text-[11px] font-semibold text-white">×{inCart(m.id)}</span>}
+                <img src={m.image} alt={m.name} className="h-24 w-full object-cover transition duration-500 sm:h-[104px]" />
+                <span className="absolute left-2 top-2 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold">{ghs(m.price)}</span>
+                {inCart(m.id) > 0 && <span key={inCart(m.id)} className="pop absolute right-2 top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-forest px-1 text-[11px] font-semibold text-white">×{inCart(m.id)}</span>}
               </div>
               <div className="flex items-center gap-1.5 px-2.5 py-2">
                 <div className="min-w-0 flex-1"><p className="truncate text-[13px] font-semibold leading-tight">{m.name}</p><p className="truncate text-[10px] font-medium text-ink/50">{m.category}</p></div>
-                <button data-sound="off" aria-label={`Quick add ${m.name}`} onClick={(e) => { e.stopPropagation(); addLine(m.id); play("add"); }} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-sun transition hover:rotate-90 active:scale-90"><Plus size={14} strokeWidth={3} /></button>
+                <button data-sound="off" aria-label={`Quick add ${m.name}`} onClick={(e) => { e.stopPropagation(); addLine(m.id); play("add"); }} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun transition active:scale-90"><Plus size={14} strokeWidth={3} /></button>
               </div>
             </div>
           ))}
@@ -358,7 +358,7 @@ export default function Terminal() {
 
         <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-canvas p-1.5">
           {TYPES.map(([id, label, Icon]) => (
-            <button key={id} onClick={() => setType(id)} className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold transition ${type === id ? "border border-ink/15 bg-white shadow-md shadow-black/10" : "border border-transparent text-ink/55"}`}>
+            <button key={id} onClick={() => setType(id)} className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold transition ${type === id ? " bg-white shadow-md shadow-black/10" : "border border-transparent text-ink/55"}`}>
               <Icon size={13} /> {label}
             </button>
           ))}
@@ -385,7 +385,7 @@ export default function Terminal() {
             </div>
           )}
           {priced.map(({ idx, line, item, ex, total: lt }) => (
-            <div key={`${idx}-${line.itemId}`} className="slide-in rounded-2xl border border-ink/15 bg-canvas/60 p-2.5">
+            <div key={`${idx}-${line.itemId}`} className="slide-in rounded-2xl bg-canvas/60 p-2.5">
               <div className="flex items-center gap-2.5">
                 {item.image ? <img src={item.image} alt="" className="h-10 w-10 rounded-lg object-cover" /> : <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-butter font-semibold">+</span>}
                 <div className="min-w-0 flex-1">
@@ -427,7 +427,7 @@ export default function Terminal() {
         <div className="mt-2">
           <button data-sound="toggle" onClick={() => setDisc((d) => ({ ...d, on: !d.on }))} className="flex items-center gap-1.5 text-[11px] font-semibold text-ink/60 hover:text-ink"><Percent size={12} /> {disc.on ? "Remove discount" : "Add discount"}</button>
           {disc.on && (
-            <div className="slide-in mt-1.5 space-y-1.5 rounded-xl border border-ink/15 bg-canvas/60 p-2">
+            <div className="slide-in mt-1.5 space-y-1.5 rounded-xl bg-canvas/60 p-2">
               <div className="flex gap-1.5">
                 <div className="grid grid-cols-2 gap-0.5 rounded-lg bg-white p-0.5 ring-1 ring-ink/30">
                   {(["percent", "amount"] as const).map((k) => <button key={k} onClick={() => setDisc((d) => ({ ...d, type: k }))} className={`rounded-md px-2 py-1 text-[11px] font-semibold ${disc.type === k ? "bg-ink text-white" : ""}`}>{k === "percent" ? "%" : "GH₵"}</button>)}
@@ -442,7 +442,7 @@ export default function Terminal() {
 
         <div className="mt-3 grid grid-cols-3 gap-1.5">
           {PAY.map(([id, label, Icon]) => (
-            <button key={id} data-sound="toggle" onClick={() => setPay(id)} className={`flex items-center justify-center gap-1.5 rounded-xl border border-ink/15 px-2 py-1.5 text-xs font-semibold transition ${pay === id ? "bg-forest text-white" : "bg-white"}`}>
+            <button key={id} data-sound="toggle" onClick={() => setPay(id)} className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold transition ${pay === id ? "bg-forest text-white" : "bg-white"}`}>
               <Icon size={13} /> {label}
             </button>
           ))}
@@ -453,7 +453,7 @@ export default function Terminal() {
           <div className="flex justify-between text-xs font-semibold text-ink/60"><span>Subtotal</span><span>{ghs(subtotal)}</span></div>
           {discAmt > 0 && <div className="flex justify-between text-xs font-semibold text-forest"><span>Discount</span><span>− {ghs(discAmt)}</span></div>}
           <div className="mt-0.5 flex justify-between text-xl font-semibold"><span>Total</span><span key={total} className="pop">{ghs(total)}</span></div>
-          {error && <p className="pop mt-2 flex items-center gap-2 rounded-xl border border-ink/15 bg-blush px-3 py-2 text-xs font-bold"><AlertCircle size={14} /> {error}</p>}
+          {error && <p className="pop mt-2 flex items-center gap-2 rounded-xl bg-blush px-3 py-2 text-xs font-bold"><AlertCircle size={14} /> {error}</p>}
           <button data-sound="off" onClick={() => send()} disabled={busy} className="btn btn-green mt-3 w-full !py-3.5">{busy ? "Working…" : pay === "cash" ? `Take cash · ${ghs(total)}` : `Request payment · ${ghs(total)}`}</button>
           {priced.length > 0 && <button data-sound="off" onClick={clear} className="mt-2 w-full text-center text-xs font-bold text-ink/50 hover:text-ink">Clear order</button>}
         </div>
@@ -466,7 +466,7 @@ export default function Terminal() {
       {/* manager approval */}
       {approval && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
-          <div className="pop w-full max-w-xs rounded-3xl border border-ink/15 bg-white p-6">
+          <div className="pop w-full max-w-xs rounded-3xl bg-white p-6">
             <p className="flex items-center gap-2 font-semibold"><ShieldCheck size={18} /> Manager approval</p>
             <p className="mt-1 text-sm font-medium text-ink/60">This discount is above the 10% limit. Ask a manager to enter their PIN.</p>
             <input autoFocus type="password" inputMode="numeric" value={approval.pin} onChange={(e) => setApproval({ pin: e.target.value, error: "" })} onKeyDown={(e) => { if (e.key === "Enter" && approval.pin) send(approval.pin); }} placeholder="Manager PIN" aria-label="Manager PIN" className="field mt-4 text-center tracking-[0.4em]" />
@@ -482,22 +482,22 @@ export default function Terminal() {
       {/* waiting for the customer's mobile money / card payment */}
       {pending && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
-          <div className="pop w-full max-w-sm rounded-3xl border border-ink/15 bg-white p-6 text-center">
+          <div className="pop w-full max-w-sm rounded-3xl bg-white p-6 text-center">
             {pending.status === "paid" ? (
               <>
-                <span className="pop mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ink/15 bg-leaf"><Check size={30} strokeWidth={3} /></span>
+                <span className="pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-leaf"><Check size={30} strokeWidth={3} /></span>
                 <h2 className="mt-3 text-xl font-semibold">Payment confirmed</h2>
                 <p className="text-sm font-medium text-ink/60">Sent to the kitchen.</p>
               </>
             ) : (
               <>
-                <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-ink/15 ${pending.status === "pending" ? "pulse-ring bg-sun" : "bg-blush"}`}>{pending.method === "card" ? <CreditCard size={24} /> : <Smartphone size={24} />}</span>
+                <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${pending.status === "pending" ? "pulse-ring bg-sun" : "bg-blush"}`}>{pending.method === "card" ? <CreditCard size={24} /> : <Smartphone size={24} />}</span>
                 <h2 className="mt-3 text-xl font-semibold">{pending.status === "pending" ? <><Loader2 size={16} className="mr-1.5 inline animate-spin" />Waiting for payment</> : pending.status === "failed" ? "Payment failed" : pending.status === "expired" ? "Checkout expired" : pending.status === "quarantined" ? "Payment under review" : "Waiting"}</h2>
                 <p className="mt-1 text-2xl font-semibold">{ghs(pending.totalMinor / 100)}</p>
                 <p className="mt-1 text-sm font-medium text-ink/60">{pending.status === "pending" ? pending.checkoutUrl ? "Waiting for the customer to pay. Nothing reaches the kitchen until Paystack confirms it." : "Ask the customer to approve the prompt. Nothing reaches the kitchen until it is confirmed." : pending.status === "quarantined" ? "The amount did not match. Finance will review it. No order was released." : "No order was created."}</p>
                 {pending.status === "pending" && pending.checkoutUrl && (
-                  <div className="mt-4 rounded-2xl border border-ink/15 bg-canvas p-3">
-                    <div className="mx-auto w-fit rounded-xl border border-ink/15 bg-white p-2"><QRCodeSVG value={pending.checkoutUrl} size={150} /></div>
+                  <div className="mt-4 rounded-2xl bg-canvas p-3">
+                    <div className="mx-auto w-fit rounded-xl bg-white p-2"><QRCodeSVG value={pending.checkoutUrl} size={150} /></div>
                     <p className="mt-2 text-[11px] font-bold">The customer scans this to pay with mobile money or card on their own phone.</p>
                     <a href={pending.checkoutUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[11px] font-semibold underline">Or open the payment page here</a>
                   </div>

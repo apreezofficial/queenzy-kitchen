@@ -47,7 +47,7 @@ export default function Pickup() {
         {ready.map((o) => (
           <div key={o.id} className="pop nb bg-white p-4 !rounded-2xl">
             <div className="flex items-center gap-3">
-              <span className="rounded-2xl border border-ink/15 bg-ink px-3 py-1.5 text-3xl font-semibold leading-none text-sun">#{o.tag}</span>
+              <span className="rounded-2xl bg-ink px-3 py-1.5 text-3xl font-semibold leading-none text-sun">#{o.tag}</span>
               <div className="min-w-0 flex-1"><p className="truncate font-semibold">{o.customer.name}</p><p className="text-xs font-semibold capitalize text-ink/50">{o.table ? `Table ${o.table}` : o.fulfilment} · {o.id}</p></div>
             </div>
             <ul className="mt-3 space-y-0.5 text-sm font-semibold">{o.lines.slice(0, 4).map((l) => <li key={l.itemId}><span className="font-semibold text-tangerine">{l.qty}×</span> {l.name}</li>)}{o.lines.length > 4 && <li className="text-ink/45">+ {o.lines.length - 4} more</li>}</ul>
@@ -64,7 +64,7 @@ export default function Pickup() {
       </div>
 
       <h2 className="mt-8 text-xs font-semibold uppercase tracking-widest text-ink/45">In the kitchen · {cooking.length}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">{cooking.map((o) => <span key={o.id} className="rounded-full border border-ink/15 bg-butter px-3 py-1 text-sm font-semibold">#{o.tag}</span>)}{!cooking.length && <span className="text-sm font-semibold text-ink/40">None</span>}</div>
+      <div className="mt-3 flex flex-wrap gap-2">{cooking.map((o) => <span key={o.id} className="rounded-full bg-butter px-3 py-1 text-sm font-semibold">#{o.tag}</span>)}{!cooking.length && <span className="text-sm font-semibold text-ink/40">None</span>}</div>
 
       {done.length > 0 && (
         <>

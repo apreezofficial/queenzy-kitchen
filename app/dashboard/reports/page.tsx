@@ -43,7 +43,7 @@ export default function Reports() {
         <button onClick={load} className="btn btn-white btn-sm"><RefreshCw size={14} /> Refresh</button>
         <button onClick={() => window.print()} className="btn btn-green btn-sm"><Printer size={14} /> Print X-report</button>
       </div>
-      {err && <p className="pop mt-4 flex items-center gap-2 rounded-xl border border-ink/15 bg-blush px-3 py-2 text-sm font-bold print:hidden"><AlertCircle size={15} /> {err}</p>}
+      {err && <p className="pop mt-4 flex items-center gap-2 rounded-xl bg-blush px-3 py-2 text-sm font-bold print:hidden"><AlertCircle size={15} /> {err}</p>}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <section id="shift" className={`${card} print:hidden`}>

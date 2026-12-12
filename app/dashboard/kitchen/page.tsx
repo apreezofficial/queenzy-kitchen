@@ -64,7 +64,7 @@ export default function Kitchen() {
 
       <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto" role="group" aria-label="Station">
         {([["all", "All stations"], ...STATIONS.map((s) => [s.id, s.label])] as [Station | "all", string][]).map(([id, label]) => (
-          <button key={id} onClick={() => setStation(id)} className={`flex shrink-0 items-center gap-2 rounded-full border border-ink/15 px-4 py-1.5 text-sm font-semibold transition hover:-translate-y-0.5 ${station === id ? "bg-ink text-white" : "bg-white"}`}>
+          <button key={id} onClick={() => setStation(id)} className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition ${station === id ? "bg-ink text-white" : "bg-white"}`}>
             {label}<span className={`rounded-full px-2 text-xs ${station === id ? "bg-sun text-ink" : "bg-butter"}`}>{count(id)}</span>
           </button>
         ))}
@@ -90,7 +90,7 @@ export default function Kitchen() {
                   return (
                     <div key={`${o.id}-${t.station}`} className="pop nb bg-white p-4 !rounded-2xl">
                       <div className="flex items-center gap-3">
-                        <span className="flex min-w-[64px] items-center justify-center rounded-2xl border border-ink/15 bg-ink px-3 py-1.5 text-2xl font-semibold leading-none text-sun">#{tagOf(o)}</span>
+                        <span className="flex min-w-[64px] items-center justify-center rounded-2xl bg-ink px-3 py-1.5 text-2xl font-semibold leading-none text-sun">#{tagOf(o)}</span>
                         <div className="min-w-0 flex-1 text-xs">
                           <b className="block text-forest">{stationLabel(t.station)}</b>
                           <span className="font-semibold capitalize text-ink/50">{o.table ? `Table ${o.table}` : o.fulfilment}</span>
@@ -101,7 +101,7 @@ export default function Kitchen() {
                       <ul className="my-3 space-y-1">{t.lines.map((l, i) => <li key={i} className="flex gap-2 text-sm font-semibold"><span className="font-semibold text-tangerine">{l.qty}×</span>{l.name}</li>)}</ul>
                       {o.note && t.status !== "ready" && <p className="mb-3 rounded-xl bg-butter px-3 py-2 text-xs font-semibold">Note: {o.note}</p>}
                       {o.tickets.length > 1 && (
-                        <div className="mb-3 flex flex-wrap gap-1">{o.tickets.filter((x) => x.station !== t.station).map((x) => <span key={x.station} className="rounded-full border border-ink/25 px-2 py-0.5 text-[10px] font-bold text-ink/55">{stationLabel(x.station)}: {x.status}</span>)}</div>
+                        <div className="mb-3 flex flex-wrap gap-1">{o.tickets.filter((x) => x.station !== t.station).map((x) => <span key={x.station} className="rounded-full px-2 py-0.5 text-[10px] font-bold text-ink/55">{stationLabel(x.station)}: {x.status}</span>)}</div>
                       )}
                       <div className="flex gap-2">
                         {t.status !== "ready" && <button data-sound="off" onClick={() => advance(o, t)} className="btn btn-green btn-sm flex-1">{NEXT[t.status]}</button>}

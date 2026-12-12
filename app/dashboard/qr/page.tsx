@@ -10,8 +10,8 @@ function Card({ url, table, size, token, slug }: { url: string; table: number; s
     <div className="nb nb-shadow break-inside-avoid bg-canvas p-5 text-center print:shadow-none">
       <p className="text-[10px] font-semibold uppercase tracking-widest text-tangerine">{slug.replaceAll("-", " ")}</p>
       <h3 className="mb-3 mt-0.5 text-xl font-semibold tracking-tight">Scan for the menu</h3>
-      <div className="mx-auto w-fit rounded-2xl border border-ink/15 bg-white p-3">{token ? <QRCodeSVG value={`${url}?table=${table}&t=${token}`} size={size} /> : <div style={{ width: size, height: size }} className="animate-pulse rounded bg-ink/10" />}</div>
-      <p className="mt-3 inline-block rounded-full border border-ink/15 bg-sun px-3 py-1 text-xs font-semibold">Table {table} · Order here</p>
+      <div className="mx-auto w-fit rounded-2xl bg-white p-3">{token ? <QRCodeSVG value={`${url}?table=${table}&t=${token}`} size={size} /> : <div style={{ width: size, height: size }} className="animate-pulse rounded bg-ink/10" />}</div>
+      <p className="mt-3 inline-block rounded-full bg-sun px-3 py-1 text-xs font-semibold">Table {table} · Order here</p>
     </div>
   );
 }
@@ -43,7 +43,7 @@ export default function QrPage() {
   };
 
   const stepper = (v: number, set: (n: number) => void, min: number, max: number, label: string) => (
-    <div className="flex items-center gap-1 rounded-full border border-ink/15 bg-white p-1">
+    <div className="flex items-center gap-1 rounded-full bg-white p-1">
       <button aria-label={`${label} down`} onClick={() => set(Math.max(min, v - 1))} className="flex h-7 w-7 items-center justify-center rounded-full bg-canvas"><Minus size={13} /></button>
       <span className="w-8 text-center text-sm font-semibold">{v}</span>
       <button aria-label={`${label} up`} onClick={() => set(Math.min(max, v + 1))} className="flex h-7 w-7 items-center justify-center rounded-full bg-sun"><Plus size={13} /></button>

@@ -42,7 +42,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
 
       <div className="relative mx-auto -mt-16 max-w-5xl px-4">
         <div className="nb nb-shadow flex flex-wrap items-center gap-4 bg-white p-4 sm:p-5">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ink/15 text-3xl font-semibold text-white" style={{ background: brand }}>
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl text-3xl font-semibold text-white" style={{ background: brand }}>
             {store.logo ? <img src={store.logo} alt="" className="h-full w-full object-cover" /> : <Crown size={36} />}
           </div>
           <div className="min-w-[9rem] flex-1">
@@ -77,7 +77,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
             <button
               key={c}
               onClick={() => setCat(c)}
-              className="shrink-0 rounded-full border border-ink/15 px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5"
+              className="shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition"
               style={cat === c ? { background: brand, color: "#fff" } : { background: "#fff" }}
             >
               {c}
@@ -86,16 +86,15 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3">
-          {items.map((m, i) => (
+          {items.map((m) => (
             <button
               key={m.id}
               onClick={() => setOpen(m)}
               className="nb nb-lift group overflow-hidden bg-white text-left !rounded-3xl"
-              style={{ animation: `rise .55s ${Math.min(i, 8) * 0.05}s both` }}
             >
               <div className="relative overflow-hidden">
-                <img src={m.image} alt={m.name} className="h-36 w-full object-cover transition duration-500 group-hover:scale-110 sm:h-44" />
-                <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white transition group-hover:rotate-90" style={{ color: brand }}>
+                <img src={m.image} alt={m.name} className="h-36 w-full object-cover transition duration-500 sm:h-44" />
+                <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-white transition" style={{ color: brand }}>
                   <Plus size={18} strokeWidth={3} />
                 </span>
               </div>

@@ -36,7 +36,7 @@ export default function SpinWheel({ onClose, slug }: { onClose: () => void; slug
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="pop relative w-full max-w-sm rounded-[2rem] border border-sun bg-night p-7 text-center text-white" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute right-4 top-4 rounded-full bg-white/10 p-2 transition hover:rotate-90" aria-label="Close"><X size={16} /></button>
+        <button onClick={onClose} className="absolute right-4 top-4 rounded-full bg-white/10 p-2 transition" aria-label="Close"><X size={16} /></button>
         <p className="text-left text-[10px] font-semibold uppercase tracking-widest text-sun">Spin to win</p>
         <p className="mb-5 text-left text-2xl font-semibold">Spin-It</p>
         <div className="relative mx-auto h-64 w-64">

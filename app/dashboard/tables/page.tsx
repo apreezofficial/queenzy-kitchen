@@ -191,11 +191,11 @@ export default function Tables() {
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Tables</h1>
           <p className="mt-1 max-w-xl text-sm font-medium text-ink/60">{editing ? "Drag tables and areas to match your restaurant. Drag the corner dot to resize. Nothing changes for staff until you save." : "Your floor plan with live table states. A table turns occupied when a dine-in order is paid, and moves to cleaning when it is collected."}</p>
         </div>
-        {canEdit && !editing && <button onClick={startEdit} className="flex items-center gap-2 rounded-2xl border border-ink/15 bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10 transition hover:-translate-y-0.5"><Pencil size={15} /> {hasDraft ? "Continue editing" : "Edit floor plan"}</button>}
+        {canEdit && !editing && <button onClick={startEdit} className="flex items-center gap-2 rounded-2xl bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10 transition"><Pencil size={15} /> {hasDraft ? "Continue editing" : "Edit floor plan"}</button>}
         {editing && (
           <div className="flex gap-2">
-            <button onClick={discard} disabled={saving} className="rounded-2xl border border-ink/15 bg-white px-4 py-2.5 text-sm font-semibold">Discard</button>
-            <button onClick={save} disabled={saving} className="rounded-2xl border border-ink/15 bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10 disabled:opacity-60">{saving ? "Saving…" : "Save floor plan"}</button>
+            <button onClick={discard} disabled={saving} className="rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold">Discard</button>
+            <button onClick={save} disabled={saving} className="rounded-2xl bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10 disabled:opacity-60">{saving ? "Saving…" : "Save floor plan"}</button>
           </div>
         )}
       </div>
@@ -203,17 +203,17 @@ export default function Tables() {
       {editing && <p className="mt-2 text-[11px] font-bold text-ink/50">Drafts save automatically on this device.{restored && " Draft restored."}</p>}
       {!editing && (
         <div className="mt-4 flex flex-wrap gap-2">
-          {STATES.map((s) => <span key={s.id} className={`flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1 text-[11px] font-semibold ${s.tone}`}>{s.label} · {live.tables.filter((t) => t.state === s.id).length}</span>)}
+          {STATES.map((s) => <span key={s.id} className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${s.tone}`}>{s.label} · {live.tables.filter((t) => t.state === s.id).length}</span>)}
         </div>
       )}
-      {msg && <p className="pop mt-4 flex items-center gap-2 rounded-xl border border-ink/15 bg-blush px-3 py-2 text-sm font-bold"><AlertCircle size={15} /> {msg}</p>}
+      {msg && <p className="pop mt-4 flex items-center gap-2 rounded-xl bg-blush px-3 py-2 text-sm font-bold"><AlertCircle size={15} /> {msg}</p>}
 
       {editing && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-semibold uppercase tracking-widest text-ink/45">Add table</span>
-          {([["square", "Square"], ["round", "Round"], ["wide", "Long"]] as const).map(([s, l]) => <button key={s} onClick={() => addTable(s)} className="flex items-center gap-1 rounded-xl border border-ink/15 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-canvas"><Plus size={13} /> {l}</button>)}
+          {([["square", "Square"], ["round", "Round"], ["wide", "Long"]] as const).map(([s, l]) => <button key={s} onClick={() => addTable(s)} className="flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold hover:bg-canvas"><Plus size={13} /> {l}</button>)}
           <span className="ml-2 text-[10px] font-semibold uppercase tracking-widest text-ink/45">Add area</span>
-          {DECOR_KINDS.map((k) => <button key={k.id} onClick={() => addDecor(k.id)} className="rounded-xl border border-ink/15 bg-white px-2.5 py-1.5 text-xs font-semibold hover:bg-canvas">{k.label}</button>)}
+          {DECOR_KINDS.map((k) => <button key={k.id} onClick={() => addDecor(k.id)} className="rounded-xl bg-white px-2.5 py-1.5 text-xs font-semibold hover:bg-canvas">{k.label}</button>)}
         </div>
       )}
 
@@ -221,12 +221,12 @@ export default function Tables() {
         <div className="nb mt-6 bg-white px-6 py-10 text-center">
           <p className="text-lg font-semibold">No tables yet</p>
           <p className="mx-auto mt-1 max-w-sm text-sm font-medium text-ink/60">{canEdit ? "Draw your restaurant: add tables, a bar, the kitchen and the entrance, and place them where they really are." : "Ask a manager to draw the floor plan."}</p>
-          {canEdit && <button onClick={startEdit} className="mt-4 rounded-2xl border border-ink/15 bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10">Draw the floor plan</button>}
+          {canEdit && <button onClick={startEdit} className="mt-4 rounded-2xl bg-butter px-4 py-2.5 text-sm font-semibold shadow-md shadow-black/10">Draw the floor plan</button>}
         </div>
       )}
 
       {(editing || live.tables.length > 0 || live.decor.length > 0) && (
-        <div className="mt-4 overflow-hidden rounded-3xl border border-ink/15 bg-white" style={{ containerType: "inline-size" }}>
+        <div className="mt-4 overflow-hidden rounded-3xl bg-white" style={{ containerType: "inline-size" }}>
           <div
             ref={canvas} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerDown={() => { setSel(null); setPop(null); }}
             className="relative w-full select-none"
@@ -260,7 +260,7 @@ export default function Tables() {
                   </button>
                   {editing && on && <span onPointerDown={(e) => down(e, { kind: "table", key: t.key }, "resize")} className="absolute -bottom-2 -right-2 h-5 w-5 cursor-nwse-resize rounded-full border border-ink/15 bg-sun" />}
                   {!editing && pop === t.key && t.id && (
-                    <div onPointerDown={(e) => e.stopPropagation()} className="pop absolute left-1/2 top-full z-30 mt-1 grid w-32 -translate-x-1/2 gap-1 rounded-xl border border-ink/15 bg-white p-1.5 shadow-md shadow-black/10" style={{ fontSize: "12px" }}>
+                    <div onPointerDown={(e) => e.stopPropagation()} className="pop absolute left-1/2 top-full z-30 mt-1 grid w-32 -translate-x-1/2 gap-1 rounded-xl bg-white p-1.5 shadow-md shadow-black/10" style={{ fontSize: "12px" }}>
                       {STATES.filter((s) => s.id !== t.state).map((s) => <button key={s.id} data-sound="off" onClick={() => setState(t, s.id)} className={`rounded-lg px-2 py-1.5 text-left text-xs font-semibold hover:brightness-95 ${s.tone}`}>{s.label}</button>)}
                     </div>
                   )}
@@ -282,8 +282,8 @@ export default function Tables() {
                 <label className="block"><span className="text-xs font-semibold">Seats</span><input value={selTable.capacity} inputMode="numeric" onChange={(e) => patchTable(selTable.key, { capacity: clamp(Number(e.target.value.replace(/\D/g, "")) || 1, 1, 60) })} className="field mt-1 !rounded-xl !py-2 text-sm" /></label>
                 <label className="block"><span className="text-xs font-semibold">Shape</span><select value={selTable.shape} onChange={(e) => { const shape = e.target.value as TableShape; patchTable(selTable.key, { shape, ...shapeOf(shape, Math.min(selTable.w, selTable.h)) }); }} className="field mt-1 !rounded-xl !py-2 text-sm"><option value="square">Square</option><option value="round">Round</option><option value="wide">Long</option></select></label>
                 <div className="flex items-end gap-2">
-                  <button onClick={duplicate} className="flex items-center gap-1 rounded-xl border border-ink/15 px-3 py-2 text-xs font-semibold hover:bg-canvas"><Copy size={13} /> Copy</button>
-                  <button onClick={remove} className="flex items-center gap-1 rounded-xl border border-ink/15 px-3 py-2 text-xs font-semibold hover:bg-blush"><Trash2 size={13} /> Delete</button>
+                  <button onClick={duplicate} className="flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold bg-ink/[.05] hover:bg-ink/10"><Copy size={13} /> Copy</button>
+                  <button onClick={remove} className="flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold bg-ink/[.05] hover:bg-blush"><Trash2 size={13} /> Delete</button>
                 </div>
               </div>
               {selTable.state && selTable.state !== "available" && <p className="mt-2 text-[11px] font-bold text-ink/50">This table is {selTable.state} right now, so it can be moved or renamed but not deleted until it is free.</p>}
@@ -294,8 +294,8 @@ export default function Tables() {
               <label className="block"><span className="text-xs font-semibold">Type</span><select value={selDecor.kind} onChange={(e) => patchDecor(selDecor.id, { kind: e.target.value as Decor["kind"] })} className="field mt-1 !rounded-xl !py-2 text-sm">{DECOR_KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}</select></label>
               <label className="block"><span className="text-xs font-semibold">Text on it</span><input value={selDecor.label} onChange={(e) => patchDecor(selDecor.id, { label: e.target.value.slice(0, 40) })} className="field mt-1 !rounded-xl !py-2 text-sm" /></label>
               <div className="flex items-end gap-2 sm:col-span-2">
-                <button onClick={duplicate} className="flex items-center gap-1 rounded-xl border border-ink/15 px-3 py-2 text-xs font-semibold hover:bg-canvas"><Copy size={13} /> Copy</button>
-                <button onClick={remove} className="flex items-center gap-1 rounded-xl border border-ink/15 px-3 py-2 text-xs font-semibold hover:bg-blush"><Trash2 size={13} /> Delete</button>
+                <button onClick={duplicate} className="flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold bg-ink/[.05] hover:bg-ink/10"><Copy size={13} /> Copy</button>
+                <button onClick={remove} className="flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold bg-ink/[.05] hover:bg-blush"><Trash2 size={13} /> Delete</button>
               </div>
             </div>
           )}

@@ -53,7 +53,7 @@ export default function Payments() {
           <div key={l} className="nb bg-white px-4 py-3.5 !rounded-2xl"><p className="flex items-center gap-1.5 text-[11px] font-medium text-ink/55"><span className={`h-1.5 w-1.5 rounded-full ${bg}`} />{l}</p><p className="mt-1 text-xl font-semibold tracking-tight">{v}</p><p className="text-[11px] font-medium text-ink/45">{s}</p></div>
         ))}
       </div>
-      {msg && <p className={`pop mt-4 flex items-center gap-2 rounded-xl border border-ink/15 px-3 py-2 text-sm font-bold ${msg.ok ? "bg-mint" : "bg-blush"}`}>{msg.ok ? <Check size={15} /> : <AlertCircle size={15} />} {msg.text}</p>}
+      {msg && <p className={`pop mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold ${msg.ok ? "bg-mint" : "bg-blush"}`}>{msg.ok ? <Check size={15} /> : <AlertCircle size={15} />} {msg.text}</p>}
 
       <div className="mt-5 grid gap-5 xl:grid-cols-2">
         <section className={card}>
@@ -61,7 +61,7 @@ export default function Payments() {
           {!d.exceptions.length && <p className="mt-3 text-sm font-semibold text-ink/40">No exceptions. Mismatched, late or duplicate payments land here.</p>}
           <div className="mt-3 space-y-2.5">
             {d.exceptions.map((e) => (
-              <div key={e.id} className={`rounded-xl border border-ink/15 p-3 ${e.resolved ? "bg-canvas/60 opacity-60" : "bg-blush/50"}`}>
+              <div key={e.id} className={`rounded-xl p-3 ${e.resolved ? "bg-canvas/60 opacity-60" : "bg-blush/50"}`}>
                 <p className="text-xs font-semibold uppercase tracking-wider">{e.type.replaceAll("_", " ")} · {e.txnId}</p>
                 <p className="mt-0.5 text-sm font-medium">{e.detail}</p>
                 {!e.resolved && (
@@ -96,7 +96,7 @@ export default function Payments() {
               <thead className="text-[10px] font-semibold uppercase tracking-widest text-ink/45"><tr><th className="pb-2">Transaction</th><th>Method</th><th>Amount</th><th>Order</th><th>Status</th><th>Time</th></tr></thead>
               <tbody className="font-semibold">
                 {d.payments.slice(0, 20).map((p) => (
-                  <tr key={p.id} className="border-t border-ink/10"><td className="py-2">{p.providerTxnId}</td><td className="capitalize">{p.method}</td><td>{g(p.amountMinor)}</td><td>{p.orderId ?? "none"}</td><td><span className={`rounded-full border border-ink/20 px-2 py-0.5 text-[10px] font-semibold ${PILL[p.status] ?? ""}`}>{p.status.replaceAll("_", " ")}</span></td><td>{new Date(p.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td></tr>
+                  <tr key={p.id} className="border-t border-ink/10"><td className="py-2">{p.providerTxnId}</td><td className="capitalize">{p.method}</td><td>{g(p.amountMinor)}</td><td>{p.orderId ?? "none"}</td><td><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${PILL[p.status] ?? ""}`}>{p.status.replaceAll("_", " ")}</span></td><td>{new Date(p.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td></tr>
                 ))}
                 {!d.payments.length && <tr><td colSpan={6} className="py-4 text-center text-ink/40">No payments yet.</td></tr>}
               </tbody>

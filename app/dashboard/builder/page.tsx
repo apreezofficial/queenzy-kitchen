@@ -54,13 +54,13 @@ export default function Builder() {
         <label className={label}>Header</label>
         <div className="grid grid-cols-3 gap-2">
           {HEADERS.map((h) => (
-            <button key={h} onClick={() => set("headerImage", h)} className={`h-14 rounded-xl bg-cover bg-center transition hover:scale-105 ${store.headerImage === h ? "ring-2 ring-sun ring-offset-2 ring-offset-white" : ""}`} style={{ backgroundImage: `url(${h})` }} />
+            <button key={h} onClick={() => set("headerImage", h)} className={`h-14 rounded-xl bg-cover bg-center transition ${store.headerImage === h ? "ring-2 ring-sun ring-offset-2 ring-offset-white" : ""}`} style={{ backgroundImage: `url(${h})` }} />
           ))}
         </div>
         <label className={label}>Primary color</label>
         <div className="flex gap-2.5">
           {COLORS.map((c) => (
-            <button key={c} onClick={() => set("primaryColor", c)} className={`h-9 w-9 rounded-xl border border-ink/20 transition hover:scale-110 ${store.primaryColor === c ? "ring-2 ring-sun ring-offset-2 ring-offset-white" : ""}`} style={{ background: c }} />
+            <button key={c} onClick={() => set("primaryColor", c)} className={`h-9 w-9 rounded-xl transition ${store.primaryColor === c ? "ring-2 ring-sun ring-offset-2 ring-offset-white" : ""}`} style={{ background: c }} />
           ))}
         </div>
         <label className={label}>Heading font</label>

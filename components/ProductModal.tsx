@@ -35,7 +35,7 @@ export default function ProductModal({
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/60 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
       <div className="pop relative grid max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-t-[2rem] bg-white sm:rounded-[2rem] md:grid-cols-2" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 transition hover:rotate-90 md:bg-neutral-100">
+        <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 transition md:bg-neutral-100">
           <X size={18} />
         </button>
         <div className="relative h-56 md:h-auto md:p-6">
@@ -75,7 +75,7 @@ export default function ProductModal({
               <span key={qty} className="pop font-semibold">{qty}</span>
               <button data-sound="off" onClick={() => { play("tick"); setQty((q) => q + 1); }} className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition active:scale-90"><Plus size={16} /></button>
             </div>
-            <button data-sound="off" onClick={add} className="mt-3 w-full rounded-full bg-ink py-4 font-bold text-white transition hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0">
+            <button data-sound="off" onClick={add} className="mt-3 w-full rounded-full bg-ink py-4 font-bold text-white transition hover:shadow-xl active:translate-y-0">
               Add to order · {ghs(total)}
             </button>
           </div>

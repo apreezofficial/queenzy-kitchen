@@ -193,7 +193,7 @@ export default function Staff() {
               )}
 
               {!isNew && me && !me.isYou && (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-ink/10 px-4 py-3 sm:col-span-2">
+                <div className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 sm:col-span-2">
                   <span><span className="block text-sm font-semibold">Active</span><span className="text-xs font-medium text-ink/50">{form.active ? "Can sign in and work." : "Cannot sign in. Their history is kept."}</span></span>
                   <button type="button" role="switch" aria-checked={form.active} aria-label="Active" onClick={() => set("active", !form.active)} className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${form.active ? "bg-forest" : "bg-ink/20"}`}>
                     <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${form.active ? "left-[22px]" : "left-0.5"}`} />
