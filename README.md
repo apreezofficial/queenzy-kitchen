@@ -26,7 +26,17 @@ npm install
 npm run dev                         # http://localhost:3000
 ```
 
-Demo logins after seeding: `owner@queenzy.test`, `cashier@queenzy.test`, `kitchen@queenzy.test`, all with password `password`. The owner's manager PIN is `1234`.
+### Demo logins (local only)
+
+`php artisan migrate --seed` creates these sample accounts in a **local** database. They are not on any live server, and real accounts come from `kitchen:install` / `kitchen:user` (see below). All three use the password `password`.
+
+| Role | Email | Can open |
+| --- | --- | --- |
+| Owner | `owner@queenzy.test` | Everything. Manager PIN `1234` approves discounts and refunds. |
+| Cashier | `cashier@queenzy.test` | Terminal, Kitchen, Tables, Pickup, Reports, QR menus. Needs the manager PIN for discounts and refunds. |
+| Kitchen | `kitchen@queenzy.test` | Kitchen, Pickup, Tables. |
+
+Managers see everything; waiters see Terminal, Kitchen, Tables, Pickup and QR menus.
 
 ## Create the real kitchen (production)
 
