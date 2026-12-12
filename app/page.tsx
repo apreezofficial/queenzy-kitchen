@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock, AtSign, Mail, MapPin, Menu as MenuIcon, MessageCircle, Phone, QrCode, ShieldCheck, Smartphone, Truck } from "lucide-react";
+import { ArrowUpRight, Clock, AtSign, Mail, MapPin, Menu as MenuIcon, MessageCircle, Phone, QrCode, Smartphone } from "lucide-react";
 import Logo, { Crown } from "@/components/Logo";
+import OrderingDemo from "@/components/OrderingDemo";
 import { MENU } from "@/lib/db";
 import { KITCHEN, ORDER_URL } from "@/lib/kitchen";
 import { laravelOn, lvStoreData } from "@/lib/laravel";
@@ -62,7 +63,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Nav */}
-      <header className="nav-pattern sticky top-0 z-50">
+      <header className="sticky top-0 z-50 border-b border-gold/25 bg-night">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" aria-label="Queenzy's Kitchen home"><Logo size={42} /></Link>
           <div className="hidden items-center gap-8 text-sm font-semibold text-silver/80 md:flex">
@@ -83,7 +84,7 @@ export default async function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-night pb-24 pt-14 text-center sm:pt-20">
+      <section className="hero-pattern relative isolate overflow-hidden pb-24 pt-14 text-center sm:pt-20">
         <div className="mx-auto max-w-5xl px-5">
           <h1 className="rise font-display text-[2.9rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl" style={{ animationDelay: ".08s" }}>
             Made with love,<br /><span className="gold-text italic">served with class.</span>
@@ -148,36 +149,7 @@ export default async function Home() {
       {/* Big feature cards */}
       <section className="mx-auto max-w-6xl px-5 pb-20">
         <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Ordering that feels <span className="italic text-forest">effortless.</span></h2>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <article className="overflow-hidden rounded-[2rem] border-2 border-ink bg-forest p-6 text-white sm:p-8">
-            <div className="rounded-2xl bg-cream p-5 text-ink shadow-lg">
-              <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest"><ShieldCheck size={15} /> Secure payment</p>
-              <div className="mt-3 space-y-2 text-sm font-bold">
-                <div className="flex justify-between"><span>Smoky jollof, assorted meat</span><span>GH₵120.00</span></div>
-                <div className="flex justify-between"><span>Fried plantain</span><span>GH₵10.00</span></div>
-                <div className="flex justify-between border-t-2 border-ink/10 pt-2 text-base font-extrabold"><span>Total</span><span>GH₵130.00</span></div>
-              </div>
-              <div className="mt-4 flex gap-2 text-xs font-extrabold"><span className="rounded-full bg-gold px-3 py-1.5">Mobile money</span><span className="rounded-full border-2 border-ink px-3 py-1.5">Card</span></div>
-            </div>
-            <h3 className="mt-7 font-display text-2xl font-semibold sm:text-3xl">Pay your way</h3>
-            <p className="mt-1 max-w-md text-sm font-medium text-silver/80">Mobile money or card, confirmed instantly. Your order goes to the kitchen the moment your payment is verified.</p>
-          </article>
-          <article className="overflow-hidden rounded-[2rem] border-2 border-ink bg-gold p-6 sm:p-8">
-            <div className="rounded-2xl bg-cream p-5 shadow-lg">
-              <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest"><Truck size={15} /> Order #214</p>
-              <ol className="mt-4 space-y-3 text-sm font-bold">
-                {([["Placed", true], ["Preparing", true], ["Ready for pickup", false]] as const).map(([l, done]) => (
-                  <li key={l} className="flex items-center gap-3">
-                    <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink ${done ? "bg-forest text-white" : "bg-white text-ink/30"}`}>{done ? <Check size={14} /> : null}</span>
-                    <span className={done ? "" : "text-ink/40"}>{l}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <h3 className="mt-7 font-display text-2xl font-semibold sm:text-3xl">Watch it come together</h3>
-            <p className="mt-1 max-w-md text-sm font-medium text-ink/70">Follow your order live, then collect it with your pickup code. No guessing, no waiting by the counter.</p>
-          </article>
-        </div>
+        <OrderingDemo />
       </section>
 
       {/* Stats */}

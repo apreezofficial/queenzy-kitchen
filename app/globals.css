@@ -104,12 +104,9 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 .gold-text { background: linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 55%, var(--color-gold-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .font-display { font-family: var(--font-display); }
 
-/* Nav: art-deco gold diamond lattice on deep emerald, to echo the crown in the logo */
-.nav-pattern {
+/* Hero: art-deco gold diamond lattice on flat deep emerald, to echo the crown in the logo. No gradients. */
+.hero-pattern {
   background-color: var(--color-night);
-  background-image:
-    linear-gradient(90deg, transparent, rgba(245,197,24,.10) 50%, transparent),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f5c518' stroke-opacity='.2' stroke-width='1.1'%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3Cpath d='M28 16l12 12-12 12-12-12z'/%3E%3C/g%3E%3Cg fill='%23f5c518' fill-opacity='.28'%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='56' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='56' r='1.5'/%3E%3Ccircle cx='56' cy='56' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 100% 100%, 56px 56px;
-  border-bottom: 1px solid rgba(245,197,24,.35);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f5c518' stroke-opacity='.16' stroke-width='1.1'%3E%3Cpath d='M36 4l32 32-32 32L4 36z'/%3E%3Cpath d='M36 20l16 16-16 16-16-16z'/%3E%3C/g%3E%3Cg fill='%23f5c518' fill-opacity='.26'%3E%3Ccircle cx='36' cy='36' r='1.7'/%3E%3Ccircle cx='0' cy='0' r='1.7'/%3E%3Ccircle cx='72' cy='0' r='1.7'/%3E%3Ccircle cx='0' cy='72' r='1.7'/%3E%3Ccircle cx='72' cy='72' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
 }
