@@ -62,7 +62,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-night/90 backdrop-blur-md">
+      <header className="nav-pattern sticky top-0 z-50">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" aria-label="Queenzy's Kitchen home"><Logo size={42} /></Link>
           <div className="hidden items-center gap-8 text-sm font-semibold text-silver/80 md:flex">
