@@ -57,6 +57,10 @@ Route::prefix('dashboard')->middleware('auth:sanctum')->group(function () {
     Route::put('/floor-plan', [Dashboard\TableController::class, 'savePlan']);
     Route::apiResource('tables', Dashboard\TableController::class)->except('show')->parameters(['tables' => 'table']);
 
+    Route::get('/staff', [Dashboard\StaffController::class, 'index']);
+    Route::post('/staff', [Dashboard\StaffController::class, 'store']);
+    Route::put('/staff/{user}', [Dashboard\StaffController::class, 'update']);
+
     Route::post('/approvals', [Dashboard\ApprovalController::class, 'store'])->middleware('throttle:approvals');
     Route::put('/approvals/pin', [Dashboard\ApprovalController::class, 'setPin']);
 

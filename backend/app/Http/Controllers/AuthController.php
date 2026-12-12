@@ -17,6 +17,10 @@ class AuthController extends Controller
         if (! $user || ! Hash::check($d['password'], $user->password)) {
             throw ValidationException::withMessages(['email' => 'These credentials do not match our records.']);
         }
+        if (! $user->is_active) {
+            throw ValidationException::withMessages(['email' => 'This account has been deactivated. Ask the owner to turn it back on.']);
+        }
+        $user->forceFill(['last_login_at' => now()])->save();
         return response()->json([
             'token' => $user->createToken('web')->plainTextToken,
             'user' => $user,

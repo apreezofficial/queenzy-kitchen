@@ -50,7 +50,9 @@ php artisan kitchen:install --owner-email=you@example.com --owner-pin=4321      
 php artisan kitchen:user "Efua" efua@example.com cashier                            # add staff: owner, manager, cashier, waiter, kitchen
 ```
 
-Then sign in at `/login` and add the real menu on the **Menu** page, draw the floor on **Tables**, and brand the ordering page on **Storefront**.
+Then sign in at `/login`. Add the rest of the team on the **Staff** page (owner and managers only): pick a role, generate a password, and share it. You can reset passwords and PINs, change roles, and deactivate people there, which also signs them out. Managers can only manage cashiers, waiters and kitchen staff. The `kitchen:user` command does the same from the terminal.
+
+Then add the real menu on the **Menu** page, draw the floor on **Tables**, and brand the ordering page on **Storefront**.
 
 ## Configuration
 

@@ -323,7 +323,10 @@ function withSession(res: NextResponse, req: Request, token: string) {
 
 export async function lvLogin(req: Request, email: string, password: string) {
   const r = await lv("/auth/login", { body: { email, password } });
-  if (r.status === 422) return json({ error: "That email and password don't match." }, 401);
+  if (r.status === 422) {
+    const m = message(r.data);
+    return json({ error: /deactivated/i.test(m) ? m : "That email and password don't match." }, 401);
+  }
   if (r.status !== 200) return fail(r);
   return withSession(json(sessionBody(r.data.user, r.data.business)), req, r.data.token);
 }
@@ -385,4 +388,24 @@ export async function lvFloorPut(b: any) {
   const decor = (Array.isArray(b.decor) ? b.decor : []).map((d: any) => ({ id: String(d.id), kind: d.kind, label: String(d.label ?? "").slice(0, 40), x: num(d.x), y: num(d.y), w: num(d.w), h: num(d.h) }));
   const r = await auth("/dashboard/floor-plan", { method: "PUT", body: { tables, decor } });
   return r.status === 200 ? json(planBody(r.data)) : fail(r);
+}
+
+/* ---------------- staff (owner / manager) ---------------- */
+const mapStaff = (u: any) => ({
+  id: String(u.id), name: u.name as string, email: u.email as string, phone: (u.phone ?? "") as string, role: u.role as string,
+  active: !!u.is_active, hasPin: !!u.has_pin, lastLogin: ms(u.last_login_at) ?? null, isYou: !!u.is_you, canEdit: !!u.can_edit,
+});
+export async function lvStaffList() {
+  const r = await auth("/dashboard/staff");
+  return r.status === 200 ? json({ staff: (r.data.data ?? []).map(mapStaff), roles: r.data.roles ?? [] }) : fail(r);
+}
+export async function lvStaffCreate(b: any) {
+  const r = await auth("/dashboard/staff", { method: "POST", body: { name: b.name, email: b.email, phone: b.phone || null, role: b.role, password: b.password, pin: b.pin || null } });
+  return r.status === 201 ? json({ member: mapStaff(r.data.data) }, 201) : fail(r);
+}
+export async function lvStaffUpdate(id: string, b: any) {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries({ name: b.name, phone: b.phone, role: b.role, is_active: b.isActive, password: b.password, pin: b.pin })) if (v !== undefined) out[k] = v === "" && k !== "phone" && k !== "pin" ? undefined : v;
+  const r = await auth(`/dashboard/staff/${encodeURIComponent(id)}`, { method: "PUT", body: out });
+  return r.status === 200 ? json({ member: mapStaff(r.data.data) }) : fail(r);
 }
