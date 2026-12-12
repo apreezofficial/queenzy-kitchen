@@ -83,11 +83,8 @@ export default async function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-night via-forest-deep to-forest pb-24 pt-14 text-center sm:pt-20">
-        <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-leaf/15 blur-3xl" aria-hidden />
+      <section className="relative isolate overflow-hidden bg-night pb-24 pt-14 text-center sm:pt-20">
         <div className="mx-auto max-w-5xl px-5">
-          <div className="rise mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-light"><Crown size={20} /> Queenzy&apos;s Kitchen</div>
           <h1 className="rise font-display text-[2.9rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-8xl" style={{ animationDelay: ".08s" }}>
             Made with love,<br /><span className="gold-text italic">served with class.</span>
           </h1>
