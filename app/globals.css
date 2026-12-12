@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palette sampled from the Queenzy's Kitchen logo: deep emerald, gold, silver. */
+  --color-ink: #06140d;
+  --color-forest: #0b4a2f;
+  --color-forest-deep: #052e1c;
+  --color-leaf: #1fbf7a;
+  --color-mint: #d6f1e2;
+  --color-sun: #f5c518;
+  --color-gold: #f5c518;
+  --color-gold-light: #fcec87;
+  --color-gold-deep: #b8860b;
+  --color-butter: #fbe9a6;
+  --color-cream: #fbf7ea;
+  --color-silver: #ebe7e2;
+  --color-tangerine: #ff884d;
+  --color-lilac: #dcd5ff;
+  --color-grape: #8c77ec;
+  --color-blush: #ffd1e2;
+  --color-sky: #b9d6ff;
+  --color-night: #04170f;
+  --color-night-2: #0a2418;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; }
+/* Mobile: iOS Safari zooms the whole page when a focused input's text is under 16px. Keep every text field at 16px on
+   touch / small screens. Lives in the base layer, which wins over Tailwind's utilities for !important declarations. */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (pointer: coarse), (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+    select, textarea { font-size: 16px !important; }
+  }
+  /* no 300ms double-tap-to-zoom delay on tappable things */
+  button, a, summary, label, [role="button"] { touch-action: manipulation; }
+}
+
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
+::selection { background: var(--color-sun); color: var(--color-ink); }
+
+/* Neo-brutal card: thick ink border + soft offset shadow */
+.nb { border: 2px solid var(--color-ink); border-radius: 28px; }
+.nb-shadow { box-shadow: 5px 5px 0 var(--color-ink); }
+.nb-lift { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.nb-lift:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--color-ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .85rem 1.5rem; font-weight: 700; font-size: .95rem; line-height: 1;
+  border: 2px solid var(--color-ink); cursor: pointer; white-space: nowrap;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--color-ink); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn:disabled { opacity: .55; pointer-events: none; }
+.btn-green { background: var(--color-forest); color: #fff; }
+.btn-sun { background: var(--color-sun); color: var(--color-ink); }
+.btn-ink { background: var(--color-ink); color: #fff; }
+.btn-white { background: #fff; color: var(--color-ink); }
+.btn-sm { padding: .55rem 1rem; font-size: .8rem; }
+
+.field {
+  width: 100%; border: 2px solid var(--color-ink); border-radius: 16px; background: #fff;
+  padding: .8rem 1rem; font-size: .95rem; font-weight: 500; outline: none; transition: box-shadow .2s;
+}
+.field:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-leaf) 35%, transparent); }
+
+/* Motion */
+@keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }
+@keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(18px,-22px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes tap { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(31,191,122,.55); } 100% { box-shadow: 0 0 0 14px rgba(31,191,122,0); } }
+@keyframes confetti { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(420px) rotate(540deg); opacity: 0; } }
+
+.float { animation: float 6s ease-in-out infinite; }
+.drift { animation: drift 9s ease-in-out infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.pop { animation: pop .5s cubic-bezier(.2,.9,.3,1.2) both; }
+.slide-in { animation: slide-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.pulse-ring { animation: pulse-ring 1.6s infinite; }
+.draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .5s ease-out forwards; }
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Brand: gold lettering with a soft metallic sheen, like the logo */
+.gold-text { background: linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 55%, var(--color-gold-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.font-display { font-family: var(--font-display); }

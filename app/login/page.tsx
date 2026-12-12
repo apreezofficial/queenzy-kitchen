@@ -1,0 +1,62 @@
+"use client";
+import Link from "next/link";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { LogIn } from "lucide-react";
+import Logo from "@/components/Logo";
+import { play } from "@/lib/sounds";
+
+function LoginForm() {
+  const next = useSearchParams().get("next");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => { fetch("/api/config").then((r) => r.json()).then((c) => setDemo(!c.laravel)).catch(() => {}); }, []);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr(""); setBusy(true);
+    try {
+      const r = await fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }), signal: AbortSignal.timeout(15000) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { play("error"); setErr(d.error ?? "Could not sign in."); setBusy(false); return; }
+      play("success");
+      // A full page load (not a client-side route change) so the new session cookie is used from the first request.
+      window.location.assign(next && next.startsWith("/dashboard") ? next : "/dashboard");
+    } catch {
+      play("error");
+      setErr("Could not reach the server. Check your connection and try again.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-gradient-to-b from-night via-forest-deep to-forest px-4 py-10">
+      <div className="nb nb-shadow pop w-full max-w-sm bg-white p-7">
+        <Link href="/" aria-label="Back to the home page"><Logo dark /></Link>
+        <h1 className="mt-6 text-2xl font-extrabold tracking-tight">Sign in</h1>
+        <p className="mt-1 text-sm font-medium text-ink/60">Staff sign in. Open the POS, kitchen and orders.</p>
+        {demo ? (
+          <div className="mt-5 rounded-2xl bg-butter p-4 text-sm font-semibold">
+            This copy is running in demo mode, so there is no sign-in. <Link href="/dashboard" className="font-extrabold underline">Open the dashboard</Link>.
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-5 space-y-3">
+            <input className="field" type="email" autoComplete="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input className="field" type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            {err && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-600">{err}</p>}
+            <button disabled={busy || !email || !password} className="btn btn-green w-full !py-3.5" data-sound="off"><LogIn size={16} /> {busy ? "Signing in…" : "Sign in"}</button>
+          </form>
+        )}
+        <p className="mt-5 text-center text-sm font-medium text-ink/60">Accounts are created by the owner. <Link href="/" className="font-extrabold text-forest underline">Back to the website</Link></p>
+      </div>
+    </div>
+  );
+}
+
+export default function Login() {
+  return <Suspense fallback={null}><LoginForm /></Suspense>;
+}
