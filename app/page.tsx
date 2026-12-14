@@ -83,13 +83,11 @@ export default async function Home() {
             {NAV.map(([l, h]) => <a key={h} href={h} className="transition hover:text-gold">{l}</a>)}
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/login" className="hidden px-3 text-sm font-semibold text-silver/80 transition hover:text-gold sm:block">Staff login</Link>
             <Link href={ORDER_URL} className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-gold-light">Order now <ArrowUpRight size={15} /></Link>
             <details className="relative md:hidden">
               <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white [&::-webkit-details-marker]:hidden" aria-label="Open menu"><MenuIcon size={18} /></summary>
               <div className="absolute right-0 top-12 w-52 rounded-2xl border border-white/15 bg-night-2 p-2 shadow-xl">
                 {NAV.map(([l, h]) => <a key={h} href={h} className="block rounded-xl px-4 py-3 text-sm font-semibold text-white hover:bg-white/10">{l}</a>)}
-                <Link href="/login" className="block rounded-xl px-4 py-3 text-sm font-semibold text-silver/70 hover:bg-white/10">Staff login</Link>
               </div>
             </details>
           </div>
@@ -249,7 +247,6 @@ export default async function Home() {
           <p className="text-xs font-medium">&copy; {new Date().getFullYear()} {KITCHEN.name}. {KITCHEN.tagline}</p>
           <div className="flex gap-5 text-xs font-bold">
             <Link href={ORDER_URL} className="hover:text-gold">Order online</Link>
-            <Link href="/login" className="hover:text-gold">Staff login</Link>
           </div>
         </div>
       </footer>
