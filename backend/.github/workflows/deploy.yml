@@ -3,7 +3,6 @@ name: Deploy to cPanel
 on:
   push:
     branches: [main]
-    paths: ['backend/**', '.github/workflows/deploy.yml']   # frontend-only changes deploy through Vercel, not here
   workflow_dispatch:
 
 concurrency:
@@ -37,7 +36,7 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
           set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" 'cd ~/queenzy-kitchen/backend && BRANCH=main bash deploy/cpanel-deploy.sh'
+          ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" 'cd ~/queenzy-kitchen-api && BRANCH=main bash deploy/cpanel-deploy.sh'
 
       - name: Health check
         env:

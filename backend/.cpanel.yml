@@ -1,0 +1,9 @@
+---
+# cPanel > Git Version Control > "Deploy HEAD Commit" runs these tasks in the repository folder (~/queenzy-kitchen-api).
+# cPanel has already updated the files, so the script skips its own git step.
+# For deploy-on-push use .github/workflows/deploy.yml instead.
+deployment:
+  tasks:
+    - export SKIP_GIT=1
+    - export APP_DIR=$PWD
+    - /bin/bash deploy/cpanel-deploy.sh

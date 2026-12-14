@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "Queenzy's Kitchen";
+export const SITE_HOST = "queenyskitchen.com";
 export const SITE_TAGLINE = "Made with love, served with class";
 
 /** Public origin of the site. Set NEXT_PUBLIC_SITE_URL in production so share links and OG images resolve absolutely. */
 export const siteUrl = () => {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.NODE_ENV === "production" ? "https://queenzy-kitchen.vercel.app" : "http://localhost:3000");
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.NODE_ENV === "production" ? "https://queenyskitchen.com" : "http://localhost:3000");
   return raw.replace(/\/$/, "");
 };
 

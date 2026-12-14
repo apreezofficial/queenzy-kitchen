@@ -4,12 +4,13 @@
 #
 #   bash deploy/cpanel-deploy.sh
 #
-# The whole repo is cloned to ~/queenzy-kitchen and the API lives in its backend/ folder.
+# Run it from the API repo (Geeks-Global/queenzy-kitchen-api, cloned to ~/queenzy-kitchen-api). It finds the app folder itself, so it
+# also works from the backend/ folder of the full repo.
 # Override with environment variables: APP_DIR, WEB_DIR, BRANCH, SKIP_GIT=1 (when cPanel already updated the files).
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-$HOME/queenzy-kitchen/backend}"
-WEB_DIR="${WEB_DIR:-$HOME/public_html/api}"   # the folder your API domain serves
+APP_DIR="${APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+WEB_DIR="${WEB_DIR:-$HOME/api.queenyskitchen.com}"   # the document root of api.queenyskitchen.com (set WEB_DIR if yours differs)
 BRANCH="${BRANCH:-main}"
 
 cd "$APP_DIR"

@@ -52,10 +52,23 @@ export default async function Home() {
     KITCHEN.email && { icon: Mail, label: "Email", value: KITCHEN.email, href: `mailto:${KITCHEN.email}` },
   ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href?: string }[];
 
+  const sameAs = KITCHEN.instagram ? [KITCHEN.instagram.startsWith("http") ? KITCHEN.instagram : `https://instagram.com/${KITCHEN.instagram.replace(/^@/, "")}`] : [];
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "Restaurant", name: KITCHEN.name, url: siteUrl(), image: `${siteUrl()}/logo.webp`, slogan: KITCHEN.tagline,
-    ...(KITCHEN.phone && { telephone: KITCHEN.phone }), ...(KITCHEN.address && { address: KITCHEN.address }), ...(KITCHEN.hours && { openingHours: KITCHEN.hours }),
-    potentialAction: { "@type": "OrderAction", target: `${siteUrl()}${ORDER_URL}` },
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite", "@id": `${siteUrl()}/#website`, url: siteUrl(), name: KITCHEN.name, inLanguage: "en-GH", publisher: { "@id": `${siteUrl()}/#restaurant` },
+      },
+      {
+        "@type": "Restaurant", "@id": `${siteUrl()}/#restaurant`, name: KITCHEN.name, url: siteUrl(), image: `${siteUrl()}/logo.webp`, logo: `${siteUrl()}/logo.webp`, slogan: KITCHEN.tagline,
+        description: "Fresh, home-style meals made with love and served with class. Order online for pickup or delivery.",
+        acceptsReservations: false, paymentAccepted: "Mobile money, Card", currenciesAccepted: "GHS",
+        hasMenu: `${siteUrl()}${ORDER_URL}`,
+        ...(KITCHEN.phone && { telephone: KITCHEN.phone }), ...(KITCHEN.email && { email: KITCHEN.email }), ...(KITCHEN.address && { address: KITCHEN.address }), ...(KITCHEN.hours && { openingHours: KITCHEN.hours }),
+        ...(sameAs.length && { sameAs }),
+        potentialAction: { "@type": "OrderAction", target: { "@type": "EntryPoint", urlTemplate: `${siteUrl()}${ORDER_URL}`, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] }, deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModePickUp", "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"] },
+      },
+    ],
   };
 
   return (

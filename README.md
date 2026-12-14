@@ -63,8 +63,9 @@ Payments use Paystack: see [docs/PAYSTACK.md](docs/PAYSTACK.md). Set `PAYMENTS_P
 
 ## Deploy
 
-- **Website:** import the repo into Vercel and set the frontend variables.
-- **API:** see [backend/deploy/README.md](backend/deploy/README.md) (cPanel, with optional deploy-on-push).
+- **Website** (https://queenyskitchen.com): import the repo into Vercel (or pxxl), add the domain, and set `LARAVEL_API_URL=https://api.queenyskitchen.com` and `NEXT_PUBLIC_SITE_URL=https://queenyskitchen.com`. `www` redirects to the bare domain.
+- **API** (https://api.queenyskitchen.com): the `backend/` folder is published as its own repo, Geeks-Global/queenzy-kitchen-api, and deployed from there. See [backend/deploy/README.md](backend/deploy/README.md) (cPanel, with optional deploy-on-push).
+- **Pushing:** `./scripts/push-all.sh` pushes the website to both GitHub copies and publishes `backend/` to the API repo.
 
 ## Tests
 

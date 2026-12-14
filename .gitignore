@@ -42,4 +42,5 @@ next-env.d.ts
 pastapos-api.zip
 pastapos-pusher-env.txt
 !.env.example
+!.env.production.example
 *.zip
