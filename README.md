@@ -5,6 +5,7 @@ The website and web POS for **Queenzy's Kitchen**: a landing page, online orderi
 It is a single kitchen, not a multi-tenant product: there is no sign-up. The owner and staff accounts are created from the command line.
 
 | Folder | What | Where it runs |
+
 | --- | --- | --- |
 | `/` (Next.js 16) | Landing page, customer ordering, staff POS | Vercel |
 | `backend/` (Laravel 13) | API, payments, orders, kitchen, SQLite | cPanel |
