@@ -2,25 +2,37 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Armchair, BarChart3, BellRing, ChefHat, ExternalLink, LayoutGrid, LogOut, PackageCheck, UtensilsCrossed, Palette, QrCode, Users, Wallet } from "lucide-react";
+import { Armchair, BarChart3, BellRing, ChefHat, ExternalLink, LayoutGrid, LogOut, PackageCheck, UtensilsCrossed, Palette, QrCode, Users, Wallet, type LucideIcon } from "lucide-react";
 import Logo from "@/components/Logo";
 import SessionProvider, { useSession } from "@/components/SessionProvider";
 import SoundToggle from "@/components/SoundToggle";
 import { enableNotifications, listen, notify } from "@/lib/realtime";
 import { startBeams } from "@/lib/beams";
 
-const nav = [
-  ["/dashboard", "Terminal", LayoutGrid],
-  ["/dashboard/kitchen", "Kitchen", ChefHat],
-  ["/dashboard/tables", "Tables", Armchair],
-  ["/dashboard/pickup", "Pickup", PackageCheck],
-  ["/dashboard/reports", "Reports", BarChart3],
-  ["/dashboard/menu", "Menu", UtensilsCrossed],
-  ["/dashboard/staff", "Staff", Users],
-  ["/dashboard/payments", "Payments", Wallet],
-  ["/dashboard/builder", "Storefront", Palette],
-  ["/dashboard/qr", "QR menus", QrCode],
-] as const;
+type NavItem = [href: string, label: string, Icon: LucideIcon];
+
+/** Sidebar sections, in the order staff use them: daily work first, set-up last. */
+const groups: { title: string; items: NavItem[] }[] = [
+  { title: "Every day", items: [
+    ["/dashboard", "Terminal", LayoutGrid],
+    ["/dashboard/kitchen", "Kitchen", ChefHat],
+    ["/dashboard/pickup", "Pickup", PackageCheck],
+    ["/dashboard/tables", "Tables", Armchair],
+  ] },
+  { title: "Manage", items: [
+    ["/dashboard/menu", "Menu", UtensilsCrossed],
+    ["/dashboard/qr", "QR menus", QrCode],
+    ["/dashboard/staff", "Staff", Users],
+  ] },
+  { title: "Money", items: [
+    ["/dashboard/reports", "Reports", BarChart3],
+    ["/dashboard/payments", "Payments", Wallet],
+  ] },
+  { title: "Set up", items: [
+    ["/dashboard/builder", "Storefront", Palette],
+  ] },
+];
+const nav: NavItem[] = groups.flatMap((g) => g.items);
 
 /** What each role can open. Laravel enforces this on every request; this only hides what would be refused anyway. */
 const ACCESS: Record<string, string[] | "all"> = {
@@ -58,8 +70,12 @@ function Shell({ children }: { children: React.ReactNode }) {
   const [perm, setPerm] = useState<string>("default");
 
   const allowed = ACCESS[user.role] ?? ACCESS.cashier;
-  const items = nav.filter(([href]) => allowed === "all" || allowed.includes(href));
-  const canOpen = allowed === "all" || allowed.includes(path);
+  const visible = (href: string) => allowed === "all" || allowed.includes(href);
+  const items = nav.filter(([href]) => visible(href));
+  const sections = groups
+    .map((g) => ({ title: g.title, items: g.items.filter(([href]) => visible(href)) }))
+    .filter((g) => g.items.length > 0);
+  const canOpen = visible(path);
 
   // A role that can't see this screen goes to its first allowed one.
   useEffect(() => { if (!canOpen && items[0]) router.replace(items[0][0]); }, [canOpen, items, router]);
@@ -89,18 +105,24 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex h-dvh bg-canvas text-ink print:block print:h-auto">
       <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto bg-night p-4 text-white md:flex print:hidden">
         <Link href="/" aria-label="Queeny's Kitchen home" className="px-2 pt-2"><Logo /></Link>
-        <p className="mb-2 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">Workspace</p>
-        <nav className="space-y-0.5">
-          {items.map(([href, label, Icon]) => {
-            const on = path === href;
-            return (
-              <Link key={href} href={href} className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${on ? "bg-white/[.09] text-white" : "text-white/60 hover:bg-white/[.05] hover:text-white"}`}>
-                {on && <span className="absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold" />}
-                <Icon size={18} className={on ? "text-gold" : "text-white/45 group-hover:text-white/70"} /> {label}
-                {href === "/dashboard/kitchen" && <Badge n={active} />}
-              </Link>
-            );
-          })}
+        <nav aria-label="Dashboard" className="mt-6 space-y-5">
+          {sections.map((section) => (
+            <div key={section.title}>
+              <p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">{section.title}</p>
+              <div className="space-y-0.5">
+                {section.items.map(([href, label, Icon]) => {
+                  const on = path === href;
+                  return (
+                    <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${on ? "bg-white/[.09] text-white" : "text-white/60 hover:bg-white/[.05] hover:text-white"}`}>
+                      {on && <span className="absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold" />}
+                      <Icon size={18} className={on ? "text-gold" : "text-white/45 group-hover:text-white/70"} /> {label}
+                      {href === "/dashboard/kitchen" && <Badge n={active} />}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
         <div className="mt-auto space-y-2.5 pt-6">
           <Link href={`/s/${business.slug}`} target="_blank" className="flex items-center justify-between rounded-xl border border-white/15 px-3.5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-white/[.07]">
@@ -120,8 +142,9 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col print:block">
         <div className="flex items-center gap-1.5 overflow-x-auto bg-night p-2 md:hidden print:hidden">
           {items.map(([href, label]) => (
-            <Link key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${path === href ? "bg-gold text-ink" : "text-white/65"}`}>{label}{href === "/dashboard/kitchen" && active > 0 && <span className="ml-1.5 rounded-full bg-white/20 px-1.5 text-[11px] font-bold">{active}</span>}</Link>
+            <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${path === href ? "bg-gold text-ink" : "text-white/65"}`}>{label}{href === "/dashboard/kitchen" && active > 0 && <span className="ml-1.5 rounded-full bg-white/20 px-1.5 text-[11px] font-bold">{active}</span>}</Link>
           ))}
+          <Link href={`/s/${business.slug}`} target="_blank" className="shrink-0 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/80">View store</Link>
           <SoundToggle dark className="ml-auto !h-9 !w-9 shrink-0" />
           <button onClick={signOut} aria-label="Sign out" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60"><LogOut size={16} /></button>
         </div>
