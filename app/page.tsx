@@ -33,7 +33,7 @@ async function featuredDishes(): Promise<Dish[]> {
   }
 }
 
-const NAV = [["Menu", "#menu"], ["How it works", "#how"], ["About", "#about"], ["Visit", "#visit"]] as const;
+const NAV = [["Menu", ORDER_URL], ["How it works", "#how"], ["About", "#about"], ["Visit", "#visit"]] as const;
 const STATS = [["Fresh", "made to order"], ["MoMo & card", "secure checkout"], ["Live", "order tracking"], ["Pickup", "or delivery"], ["Table QR", "order from your seat"]] as const;
 const STEPS = [
   { n: "01", title: "Pick your dishes", text: "Browse the menu with photos, add extras and notes, and use your points or a discount code." },
@@ -105,7 +105,7 @@ export default async function Home() {
           </p>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: ".24s" }}>
             <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-base font-extrabold text-ink shadow-[0_6px_0_#8a6508] transition hover:-translate-y-0.5 hover:bg-gold-light active:translate-y-1 active:shadow-none">Order now <ArrowUpRight size={18} /></Link>
-            <a href="#menu" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-base font-bold text-white transition hover:bg-white/10">See the menu</a>
+            <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-base font-bold text-white transition hover:bg-white/10">See the menu</Link>
           </div>
         </div>
 
