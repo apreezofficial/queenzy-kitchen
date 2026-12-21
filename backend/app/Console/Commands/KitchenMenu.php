@@ -22,7 +22,7 @@ class KitchenMenu extends Command
         }
 
         $added = GhanaMenu::load($b);
-        $this->info($added === 0 ? 'All 12 plates are already on the menu. Nothing changed.' : "Added $added plate(s). Upload a photo for each one from Menu.");
+        $this->info($added === 0 ? 'All 12 plates are already on the menu. Nothing changed.' : "Added $added plate(s). You can change any photo from Menu.");
 
         return self::SUCCESS;
     }
