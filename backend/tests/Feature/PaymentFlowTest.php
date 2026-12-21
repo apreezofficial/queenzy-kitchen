@@ -12,7 +12,7 @@ class PaymentFlowTest extends ApiTestCase
 {
     public function test_pay_01_unpaid_checkout_never_becomes_an_order(): void
     {
-        [$id] = $this->checkout($this->items('Assorted Meat Noodles'));
+        [$id] = $this->checkout($this->items('Jollof Rice with Chicken'));
 
         $this->assertSame(0, Order::count());
         $this->getJson("/api/checkouts/$id")->assertJsonPath('intent.status', 'pending')->assertJsonPath('order', null);
@@ -38,11 +38,11 @@ class PaymentFlowTest extends ApiTestCase
 
     public function test_pay_03_forged_webhook_and_wrong_amount_do_not_release(): void
     {
-        [, $txn] = $this->checkout($this->items('Assorted Meat Noodles'));
+        [, $txn] = $this->checkout($this->items('Jollof Rice with Chicken'));
         $this->gateway($txn, 'forged')->assertOk()->assertJsonPath('results.0.error', 'invalid signature');
         $this->assertSame(0, Order::count());
 
-        [$id2, $txn2] = $this->checkout($this->items('Assorted Meat Noodles'));
+        [$id2, $txn2] = $this->checkout($this->items('Jollof Rice with Chicken'));
         $this->gateway($txn2, 'approve_wrong_amount')->assertOk()->assertJsonPath('results.0.outcome', 'quarantined');
         $this->assertSame(0, Order::count(), 'GH₵159.99 must not release a GH₵160 order');
         $this->assertSame('quarantined', CheckoutIntent::where('public_id', $id2)->value('status'));
@@ -63,7 +63,7 @@ class PaymentFlowTest extends ApiTestCase
 
     public function test_pay_04_replayed_and_duplicate_events_produce_one_order(): void
     {
-        [, $txn] = $this->checkout($this->items('Beef Stew'));
+        [, $txn] = $this->checkout($this->items('Fufu with Light Soup'));
 
         $res = $this->gateway($txn, 'replay')->assertOk()->json('results');
 
@@ -76,7 +76,7 @@ class PaymentFlowTest extends ApiTestCase
     public function test_pay_05_late_payment_releases_only_if_nothing_changed(): void
     {
         // Same prices and stock: released.
-        [$id, $txn] = $this->checkout($this->items('Beef Stew'));
+        [$id, $txn] = $this->checkout($this->items('Fufu with Light Soup'));
         CheckoutIntent::where('public_id', $id)->update(['expires_at' => now()->subMinute()]);
         $this->gateway($txn, 'approve')->assertJsonPath('results.0.outcome', 'released');
 
@@ -144,15 +144,15 @@ class PaymentFlowTest extends ApiTestCase
 
     public function test_inv_01_last_item_cannot_be_oversold(): void
     {
-        $this->product('Beef Stew')->update(['stock' => 1]);
-        [, $txnA] = $this->checkout($this->items('Beef Stew'));
-        [, $txnB] = $this->checkout($this->items('Beef Stew'), ['customer_phone' => '0241112222']); // both pass the soft check
+        $this->product('Fufu with Light Soup')->update(['stock' => 1]);
+        [, $txnA] = $this->checkout($this->items('Fufu with Light Soup'));
+        [, $txnB] = $this->checkout($this->items('Fufu with Light Soup'), ['customer_phone' => '0241112222']); // both pass the soft check
 
         $this->gateway($txnA, 'approve')->assertJsonPath('results.0.outcome', 'released');
         $this->gateway($txnB, 'approve')->assertJsonPath('results.0.outcome', 'quarantined');
 
         $this->assertSame(1, Order::count());
-        $this->assertSame(0, $this->product('Beef Stew')->stock);
+        $this->assertSame(0, $this->product('Fufu with Light Soup')->stock);
     }
 
     public function test_tampered_table_token_is_ignored_and_signed_one_is_honoured(): void
@@ -168,7 +168,7 @@ class PaymentFlowTest extends ApiTestCase
 
     public function test_exceptions_are_visible_to_finance_and_can_be_resolved_by_a_manager(): void
     {
-        [, $txn] = $this->checkout($this->items('Assorted Meat Noodles'));
+        [, $txn] = $this->checkout($this->items('Jollof Rice with Chicken'));
         $this->gateway($txn, 'approve_wrong_amount');
         $h = $this->owner();
 
@@ -184,7 +184,7 @@ class PaymentFlowTest extends ApiTestCase
     public function test_a_brand_new_customer_with_no_points_record_can_pay_and_earns_points(): void
     {
         \App\Models\Customer::query()->delete();
-        $this->paid($this->items('Beef Waakye', 1));
+        $this->paid($this->items('Waakye with Beef', 1));
 
         $this->assertDatabaseCount('orders', 1);
         $this->assertSame(7, (int) \App\Models\Customer::where('phone', '0240000000')->value('points'), 'GH₵70 earns 7 points');

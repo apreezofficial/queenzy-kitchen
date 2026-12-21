@@ -21,13 +21,11 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        $img = fn (string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=600&q=70";
-
         $b = Business::updateOrCreate(['slug' => 'queenzy-kitchen'], [
             'name' => 'Queeny\'s Kitchen', 'type' => 'restaurant', 'phone' => '0545514179', 'city' => 'Accra', 'plan' => 'yearly',
         ]);
         $b->storefront()->updateOrCreate([], [
-            'header_image_url' => $img('photo-1555939594-58d7cb561ad1'), 'primary_color' => '#0b4a2f', 'heading_font' => 'sans',
+            'header_image_url' => null, 'primary_color' => '#0b4a2f', 'heading_font' => 'sans',
         ]);
 
         User::updateOrCreate(['email' => 'owner@queenzy.test'], [
@@ -39,25 +37,28 @@ class DemoSeeder extends Seeder
             User::updateOrCreate(['email' => $email], ['name' => $name, 'password' => 'password', 'business_id' => $b->id, 'role' => $role]);
         }
 
-        $cats = collect(['Chicken', 'Noodles', 'Rice', 'Local'])->mapWithKeys(
+        $cats = collect(['Local', 'Rice', 'Grill'])->mapWithKeys(
             fn ($name, $i) => [$name => $b->categories()->updateOrCreate(['name' => $name], ['sort_order' => $i])->id]
         );
 
+        // Ghanaian dishes. Prices are in cedis (GH₵). Photos are left empty on purpose: upload a real photo of each
+        // dish from Menu, so the storefront shows your own food rather than stock pictures.
         $menu = [
-            ['1/4 Fried Chicken', 80, 'Chicken', 'photo-1626645738196-c2a7c87a8f58', 'Crispy fried quarter chicken with pepper sauce.'],
-            ['1/4 Grilled Chicken', 82, 'Chicken', 'photo-1598103442097-8b74394b95c6', 'Charcoal grilled quarter chicken.'],
-            ['Assorted Meat Noodles', 160, 'Noodles', 'photo-1569718212165-3a8278d5f624', 'Noodles with beef, chicken and sausage.'],
-            ['Assorted Meat Jollof', 120, 'Rice', 'photo-1604329760661-e71dc83f8f26', 'Smoky jollof with assorted meat.'],
-            ['Banku', 40, 'Local', 'photo-1606850780554-b55ea4dd0b70', 'Banku with hot pepper and tilapia.'],
-            ['Beef Waakye', 70, 'Rice', 'photo-1547592180-85f173990554', 'Waakye with beef, egg and gari.'],
-            ['Beef & Green Pepper Noodles', 110, 'Noodles', 'photo-1582878826629-29b7ad1cdc43', 'Stir-fried noodles with beef strips.'],
-            ['Beef & Green Pepper Sauce', 95, 'Local', 'photo-1544025162-d76694265947', 'Beef in green pepper sauce.'],
-            ['Beef Stew', 60, 'Local', 'photo-1547592166-23ac45744acd', 'Rich tomato beef stew.'],
+            ['Waakye with Beef', 40, 'Local', 'Waakye with stew, gari, boiled egg and beef.'],
+            ['Banku with Tilapia', 60, 'Local', 'Banku with grilled tilapia and hot pepper.'],
+            ['Kenkey with Fried Fish', 35, 'Local', 'Ga kenkey with fried fish, shito and pepper.'],
+            ['Fufu with Light Soup', 45, 'Local', 'Fufu with goat light soup.'],
+            ['Groundnut Soup with Chicken', 50, 'Local', 'Creamy groundnut soup with chicken, served with rice balls.'],
+            ['Red Red', 35, 'Local', 'Fried plantain and beans in palm oil stew.'],
+            ['Kelewele', 15, 'Local', 'Spiced fried plantain cubes.'],
+            ['Jollof Rice with Chicken', 45, 'Rice', 'Smoky party jollof with a grilled chicken leg.'],
+            ['Fried Rice with Chicken', 50, 'Rice', 'Fried rice with vegetables and chicken.'],
+            ['Grilled Quarter Chicken', 80, 'Grill', 'Charcoal grilled quarter chicken with pepper sauce.'],
         ];
-        foreach ($menu as $i => [$name, $price, $cat, $photo, $desc]) {
+        foreach ($menu as $i => [$name, $price, $cat, $desc]) {
             $b->products()->updateOrCreate(['name' => $name], [
-                'price' => $price, 'category_id' => $cats[$cat], 'image_url' => $img($photo), 'description' => $desc, 'sort_order' => $i,
-                'barcode' => self::ean13('6001000000'.str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)), 'station' => ['Chicken' => 'grill', 'Noodles' => 'wok'][$cat] ?? 'pots',
+                'price' => $price, 'category_id' => $cats[$cat], 'image_url' => null, 'description' => $desc, 'sort_order' => $i,
+                'barcode' => self::ean13('6001000000'.str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)), 'station' => ['Grill' => 'grill'][$cat] ?? 'pots',
             ]);
         }
         foreach ([['Pepper', 3], ['Fried Egg', 5], ['Extra Rice', 15], ['Plantain', 10]] as $i => [$name, $price]) {

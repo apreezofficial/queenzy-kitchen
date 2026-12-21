@@ -25,7 +25,7 @@ class ApprovalsTest extends ApiTestCase
         $o = $this->owner();
         $this->postJson('/api/dashboard/shift/open', ['float_minor' => 0], $o)->assertCreated();
         $this->app['auth']->forgetGuards();
-        $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Assorted Meat Noodles')], $o)->assertCreated();
+        $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken')], $o)->assertCreated();
 
         return Order::firstOrFail();
     }
@@ -94,7 +94,7 @@ class ApprovalsTest extends ApiTestCase
     {
         $c = $this->cashier();
         $this->postJson('/api/dashboard/shift/open', ['float_minor' => 0], $c)->assertCreated();
-        $body = ['method' => 'cash', 'items' => $this->items('Assorted Meat Noodles'), 'discount' => ['type' => 'percent', 'value' => 25, 'reason' => 'Regular']];
+        $body = ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken'), 'discount' => ['type' => 'percent', 'value' => 25, 'reason' => 'Regular']];
 
         $this->postJson('/api/dashboard/orders', $body, $c)->assertForbidden();
         $t = $this->approve($c)->json('token');

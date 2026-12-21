@@ -16,7 +16,7 @@ class DashboardTest extends ApiTestCase
     public function test_product_crud_and_audit_log(): void
     {
         $h = $this->owner();
-        $id = $this->postJson('/api/dashboard/products', ['name' => 'Kelewele', 'price' => 25.5], $h)->assertCreated()->json('data.id');
+        $id = $this->postJson('/api/dashboard/products', ['name' => 'Test Dish', 'price' => 25.5], $h)->assertCreated()->json('data.id');
         $this->putJson("/api/dashboard/products/$id", ['price' => 30], $h)->assertOk()->assertJsonPath('data.price', '30.00');
         $this->deleteJson("/api/dashboard/products/$id", [], $h)->assertOk();
         $this->assertDatabaseCount('audit_logs', 3);
@@ -75,7 +75,7 @@ class DashboardTest extends ApiTestCase
         $owner = $this->owner();
         $this->app['auth']->forgetGuards();
 
-        $body = fn (int $pct) => ['method' => 'cash', 'items' => $this->items('Assorted Meat Noodles'), 'discount' => ['type' => 'percent', 'value' => $pct, 'reason' => 'Regular guest']];
+        $body = fn (int $pct) => ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken'), 'discount' => ['type' => 'percent', 'value' => $pct, 'reason' => 'Regular guest']];
         $this->postJson('/api/dashboard/orders', $body(25), $waiter)->assertForbidden();
         $this->app['auth']->forgetGuards();
         $this->postJson('/api/dashboard/orders', $body(5), $waiter)->assertCreated()->assertJsonPath('data.total_minor', 15200);
@@ -88,7 +88,7 @@ class DashboardTest extends ApiTestCase
     {
         $h = $this->owner();
         $this->postJson('/api/dashboard/shift/open', ['float_minor' => 0], $h);
-        $order = $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Assorted Meat Noodles')], $h)->json('data');
+        $order = $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken')], $h)->json('data');
         $url = "/api/dashboard/orders/{$order['id']}/refund";
 
         $biz = Business::where('slug', 'queenzy-kitchen')->first();
@@ -129,13 +129,13 @@ class DashboardTest extends ApiTestCase
         $h = $this->owner();
         $cat = $this->postJson('/api/dashboard/categories', ['name' => 'Specials'], $h)->assertCreated()->json('data.id');
         $photo = 'data:image/jpeg;base64,'.base64_encode(str_repeat('x', 500));
-        $p = $this->postJson('/api/dashboard/products', ['name' => 'Kelewele', 'price' => 25, 'category_id' => $cat, 'station' => 'wok', 'image_url' => $photo], $h)
+        $p = $this->postJson('/api/dashboard/products', ['name' => 'Test Dish', 'price' => 25, 'category_id' => $cat, 'station' => 'wok', 'image_url' => $photo], $h)
             ->assertCreated()->json('data');
         $this->assertSame($photo, $p['image_url']);
 
-        $this->getJson('/api/stores/queenzy-kitchen')->assertOk()->assertJsonFragment(['name' => 'Kelewele']);
+        $this->getJson('/api/stores/queenzy-kitchen')->assertOk()->assertJsonFragment(['name' => 'Test Dish']);
         $this->putJson("/api/dashboard/products/{$p['id']}", ['price' => 30, 'is_available' => false], $h)->assertOk()->assertJsonPath('data.price', '30.00');
-        $this->getJson('/api/stores/queenzy-kitchen')->assertJsonMissing(['name' => 'Kelewele']);
+        $this->getJson('/api/stores/queenzy-kitchen')->assertJsonMissing(['name' => 'Test Dish']);
         $this->deleteJson("/api/dashboard/products/{$p['id']}", [], $h)->assertOk();
     }
 

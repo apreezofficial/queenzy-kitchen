@@ -17,7 +17,7 @@ class PusherTest extends ApiTestCase
     {
         $this->enable();
         Http::fake(['*' => Http::response(['ok' => true], 200)]);
-        $this->paid($this->items('Beef Stew', 1));
+        $this->paid($this->items('Fufu with Light Soup', 1));
         $this->artisan('outbox:publish')->assertSuccessful();
 
         Http::assertSent(fn (Request $r) => str_starts_with($r->url(), 'https://api-eu.pusher.com/apps/123/events?')
@@ -34,7 +34,7 @@ class PusherTest extends ApiTestCase
     {
         $this->enable();
         Http::fake(['*' => Http::response([], 200)]);
-        $this->paid($this->items('Beef Stew', 1));
+        $this->paid($this->items('Fufu with Light Soup', 1));
         $this->artisan('outbox:publish');
 
         Http::assertSent(function (Request $r) {
@@ -51,12 +51,12 @@ class PusherTest extends ApiTestCase
     {
         $this->enable();
         Http::fake(['*' => Http::response('down', 500)]);
-        $this->paid($this->items('Beef Stew', 1));
+        $this->paid($this->items('Fufu with Light Soup', 1));
         $this->artisan('outbox:publish')->assertSuccessful();
 
         config(['services.pusher' => []]);
         Http::fake();
-        $this->paid($this->items('Beef Stew', 1));
+        $this->paid($this->items('Fufu with Light Soup', 1));
         $this->artisan('outbox:publish')->assertSuccessful();
         Http::assertNothingSent();
     }

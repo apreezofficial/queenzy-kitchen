@@ -11,8 +11,8 @@ class StationsTest extends ApiTestCase
     private function mixedOrder(): Order
     {
         $this->paid([
-            ['product_id' => $this->product('1/4 Grilled Chicken')->id, 'quantity' => 1],
-            ['product_id' => $this->product('Assorted Meat Noodles')->id, 'quantity' => 2],
+            ['product_id' => $this->product('Fried Rice with Chicken')->id, 'quantity' => 1],
+            ['product_id' => $this->product('Jollof Rice with Chicken')->id, 'quantity' => 2],
             ['product_id' => $this->product('Banku')->id, 'quantity' => 1],
         ]);
         return Order::with('tickets')->firstOrFail();
@@ -23,7 +23,7 @@ class StationsTest extends ApiTestCase
         $o = $this->mixedOrder();
 
         $this->assertEqualsCanonicalizing(['grill', 'wok', 'pots'], $o->tickets->pluck('station')->all());
-        $this->assertSame([['name' => 'Assorted Meat Noodles', 'qty' => 2]], $o->tickets->firstWhere('station', 'wok')->lines);
+        $this->assertSame([['name' => 'Jollof Rice with Chicken', 'qty' => 2]], $o->tickets->firstWhere('station', 'wok')->lines);
         $this->assertTrue($o->tickets->every(fn ($t) => $t->status === 'queued'));
     }
 

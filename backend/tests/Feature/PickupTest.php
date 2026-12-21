@@ -60,7 +60,7 @@ class PickupTest extends ApiTestCase
     {
         $this->paid($this->items('Banku'), ['customer_name' => 'Secret Person', 'customer_phone' => '0249998888']);
         $first = Order::firstOrFail();
-        $this->paid($this->items('Beef Stew'), ['customer_name' => 'Other Person', 'customer_phone' => '0247776666']);
+        $this->paid($this->items('Fufu with Light Soup'), ['customer_name' => 'Other Person', 'customer_phone' => '0247776666']);
         $this->patchJson("/api/dashboard/orders/{$first->id}/status", ['status' => 'ready'], $this->owner())->assertOk();
 
         $res = $this->getJson('/api/stores/queenzy-kitchen/now-serving')->assertOk();

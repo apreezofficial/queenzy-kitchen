@@ -46,7 +46,7 @@ class PaystackTest extends ApiTestCase
     }
 
     /** @return array{0:string, 1:string} [publicId, paystack reference] */
-    private function start(string $item = 'Beef Stew', int $qty = 1, array $extra = [], string $method = 'momo'): array
+    private function start(string $item = 'Fufu with Light Soup', int $qty = 1, array $extra = [], string $method = 'momo'): array
     {
         $id = $this->intent($this->items($item, $qty), $extra)->assertSuccessful()->json('intent.public_id');
         $this->startPay($id, $method)->assertCreated();
@@ -96,7 +96,7 @@ class PaystackTest extends ApiTestCase
 
     public function test_starting_a_payment_creates_a_hosted_paystack_checkout_with_the_right_request(): void
     {
-        [$id, $ref] = $this->start('Beef Stew', 1);
+        [$id, $ref] = $this->start('Fufu with Light Soup', 1);
         $intent = CheckoutIntent::where('public_id', $id)->firstOrFail();
 
         Http::assertSent(function (Request $r) use ($intent, $ref, $id) {
@@ -159,7 +159,7 @@ class PaystackTest extends ApiTestCase
 
     public function test_a_valid_legacy_signature_verifies_with_paystack_and_releases_one_order(): void
     {
-        [$id, $ref] = $this->start('Beef Stew', 2);
+        [$id, $ref] = $this->start('Fufu with Light Soup', 2);
         $this->paystackSays($id);
 
         $this->signedWebhook($ref)->assertOk()->assertJsonPath('outcome', 'released');
@@ -262,7 +262,7 @@ class PaystackTest extends ApiTestCase
     public function test_a_webhook_claiming_success_cannot_override_what_paystack_reports(): void
     {
         // The body above says amount 999999 and "success"; Paystack's own record says GH₵0.01 was paid.
-        [$id, $ref] = $this->start('Assorted Meat Noodles');
+        [$id, $ref] = $this->start('Jollof Rice with Chicken');
         $this->paystackSays($id, ['amount' => 1]);
 
         $this->signedWebhook($ref)->assertOk()->assertJsonPath('outcome', 'quarantined');
@@ -351,7 +351,7 @@ class PaystackTest extends ApiTestCase
     public function test_reconcile_finds_a_payment_whose_webhook_never_arrived_and_closes_dead_ones(): void
     {
         [$paidId] = $this->start('Banku', 1, ['customer_phone' => '0240000001']);
-        [$deadId, $deadRef] = $this->start('Beef Stew', 1, ['customer_phone' => '0240000002']);
+        [$deadId, $deadRef] = $this->start('Fufu with Light Soup', 1, ['customer_phone' => '0240000002']);
         PaymentAttempt::query()->update(['created_at' => now()->subMinutes(10)]);
 
         $this->verifyResponse = null;
@@ -376,7 +376,7 @@ class PaystackTest extends ApiTestCase
 
     private function paidOrder(): Order
     {
-        [$id, $ref] = $this->start('Assorted Meat Noodles');
+        [$id, $ref] = $this->start('Jollof Rice with Chicken');
         $this->paystackSays($id);
         $this->signedWebhook($ref)->assertOk();
 
