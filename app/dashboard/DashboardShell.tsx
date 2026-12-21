@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Armchair, BarChart3, BellRing, ChefHat, ExternalLink, LayoutGrid, LogOut, PackageCheck, UtensilsCrossed, Palette, QrCode, Users, Wallet, type LucideIcon } from "lucide-react";
 import Logo from "@/components/Logo";
+import PageGuide from "@/components/PageGuide";
 import SessionProvider, { useSession } from "@/components/SessionProvider";
 import SoundToggle from "@/components/SoundToggle";
 import { enableNotifications, listen, notify } from "@/lib/realtime";
@@ -125,6 +126,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto space-y-2.5 pt-6">
+          <PageGuide path={path} className="w-full justify-center border-white/15 text-white/85 hover:bg-white/[.07]" />
           <Link href={`/s/${business.slug}`} target="_blank" className="flex items-center justify-between rounded-xl border border-white/15 px-3.5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-white/[.07]">
             View live store <ExternalLink size={15} className="text-gold" />
           </Link>
@@ -145,7 +147,8 @@ function Shell({ children }: { children: React.ReactNode }) {
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${path === href ? "bg-gold text-ink" : "text-white/65"}`}>{label}{href === "/dashboard/kitchen" && active > 0 && <span className="ml-1.5 rounded-full bg-white/20 px-1.5 text-[11px] font-bold">{active}</span>}</Link>
           ))}
           <Link href={`/s/${business.slug}`} target="_blank" className="shrink-0 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/80">View store</Link>
-          <SoundToggle dark className="ml-auto !h-9 !w-9 shrink-0" />
+          <PageGuide path={path} className="ml-auto shrink-0 border-white/20 text-white/80" />
+          <SoundToggle dark className="!h-9 !w-9 shrink-0" />
           <button onClick={signOut} aria-label="Sign out" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60"><LogOut size={16} /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto print:overflow-visible">{children}</div>

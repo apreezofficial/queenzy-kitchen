@@ -93,7 +93,11 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
               className="nb nb-lift group overflow-hidden bg-white text-left !rounded-3xl"
             >
               <div className="relative overflow-hidden">
-                <img src={m.image} alt={m.name} className="h-36 w-full object-cover transition duration-500 sm:h-44" />
+                {m.image ? (
+                  <img src={m.image} alt={m.name} className="h-36 w-full object-cover transition duration-500 sm:h-44" />
+                ) : (
+                  <div aria-hidden className="flex h-36 w-full items-center justify-center text-4xl font-semibold text-ink/25 sm:h-44" style={{ background: "#f1f3ef" }}>{m.name.slice(0, 1)}</div>
+                )}
                 <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-white transition" style={{ color: brand }}>
                   <Plus size={18} strokeWidth={3} />
                 </span>
