@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Clock, AtSign, Mail, MapPin, Menu as MenuIcon, MessageCircle, Phone, QrCode, Smartphone } from "lucide-react";
-import Logo, { Crown } from "@/components/Logo";
+import { ArrowUpRight } from "lucide-react";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import OrderingDemo from "@/components/OrderingDemo";
 import { MENU } from "@/lib/db";
 import { KITCHEN, ORDER_URL } from "@/lib/kitchen";
@@ -33,25 +33,10 @@ async function featuredDishes(): Promise<Dish[]> {
   }
 }
 
-const NAV = [["Menu", ORDER_URL], ["How it works", "#how"], ["About", "#about"], ["Visit", "#visit"]] as const;
 const STATS = [["Fresh", "made to order"], ["MoMo & card", "secure checkout"], ["Live", "order tracking"], ["Pickup", "or delivery"], ["Table QR", "order from your seat"]] as const;
-const STEPS = [
-  { n: "01", title: "Pick your dishes", text: "Browse the menu with photos, add extras and notes, and use your points or a discount code." },
-  { n: "02", title: "Pay securely", text: "Pay with mobile money or card on a secure checkout. Your order only reaches the kitchen once the payment is confirmed." },
-  { n: "03", title: "Track it live", text: "Watch your order go from placed to preparing to ready, then collect it with your pickup code." },
-] as const;
 
 export default async function Home() {
   const dishes = await featuredDishes();
-  const contact = [
-    KITCHEN.address && { icon: MapPin, label: "Find us", value: KITCHEN.address, href: undefined },
-    KITCHEN.hours && { icon: Clock, label: "Opening hours", value: KITCHEN.hours, href: undefined },
-    KITCHEN.phone && { icon: Phone, label: "Call", value: KITCHEN.phone, href: `tel:${KITCHEN.phone.replace(/[^\d+]/g, "")}` },
-    KITCHEN.whatsapp && { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${KITCHEN.whatsapp}` },
-    KITCHEN.instagram && { icon: AtSign, label: "Instagram", value: KITCHEN.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, ""), href: KITCHEN.instagram.startsWith("http") ? KITCHEN.instagram : `https://instagram.com/${KITCHEN.instagram.replace(/^@/, "")}` },
-    KITCHEN.email && { icon: Mail, label: "Email", value: KITCHEN.email, href: `mailto:${KITCHEN.email}` },
-  ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href?: string }[];
-
   const sameAs = KITCHEN.instagram ? [KITCHEN.instagram.startsWith("http") ? KITCHEN.instagram : `https://instagram.com/${KITCHEN.instagram.replace(/^@/, "")}`] : [];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -75,24 +60,7 @@ export default async function Home() {
     <main className="overflow-x-clip bg-cream text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-gold/25 bg-night">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" aria-label="Queeny's Kitchen home"><Logo size={42} /></Link>
-          <div className="hidden items-center gap-8 text-sm font-semibold text-silver/80 md:flex">
-            {NAV.map(([l, h]) => <a key={h} href={h} className="transition hover:text-gold">{l}</a>)}
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href={ORDER_URL} className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-gold-light">Order now <ArrowUpRight size={15} /></Link>
-            <details className="relative md:hidden">
-              <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white [&::-webkit-details-marker]:hidden" aria-label="Open menu"><MenuIcon size={18} /></summary>
-              <div className="absolute right-0 top-12 w-52 rounded-2xl border border-white/15 bg-night-2 p-2 shadow-xl">
-                {NAV.map(([l, h]) => <a key={h} href={h} className="block rounded-xl px-4 py-3 text-sm font-semibold text-white hover:bg-white/10">{l}</a>)}
-              </div>
-            </details>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="hero-pattern relative isolate overflow-hidden pb-24 pt-14 text-center sm:pt-20">
@@ -175,81 +143,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-24">
-        <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-deep">How it works</p>
-        <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Three taps to <span className="italic text-forest">dinner.</span></h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div key={s.n} className="rounded-3xl bg-white card-soft p-7 transition hover:shadow-[6px_6px_0_#06140d]">
-              <span className="font-display text-5xl font-semibold italic text-gold-deep">{s.n}</span>
-              <h3 className="mt-3 text-xl font-extrabold">{s.title}</h3>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-ink/65">{s.text}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-3xl bg-butter p-5 card-soft text-sm font-bold">
-          <QrCode size={20} /> Dining with us? Scan the QR code on your table to order from your seat.
-          <Smartphone size={20} className="ml-auto hidden sm:block" />
-        </div>
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-20 sm:grid-cols-3">
+        {[
+          { href: "/how-it-works", title: "How it works", text: "Three steps from menu to table or door." },
+          { href: "/about", title: "About us", text: "Good food, made to order, served with class." },
+          { href: "/visit", title: "Visit us", text: "Find us, opening hours and how to reach us." },
+        ].map((c) => (
+          <Link key={c.href} href={c.href} className="rounded-3xl bg-white card-soft p-6 transition hover:shadow-[6px_6px_0_#06140d]">
+            <span className="text-lg font-extrabold">{c.title} <ArrowUpRight size={16} className="inline" /></span>
+            <span className="mt-2 block text-sm font-medium text-ink/65">{c.text}</span>
+          </Link>
+        ))}
       </section>
 
-      {/* Statement */}
-      <section id="about" className="scroll-mt-20 bg-night px-5 py-24 text-white sm:py-32">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-8 flex items-center gap-3"><Crown size={34} /><span className="text-xs font-extrabold uppercase tracking-[0.3em] text-gold-light">About us</span></div>
-          <p className="font-display text-3xl font-medium leading-[1.25] sm:text-5xl">
-            Good food deserves <span className="gold-text italic">good service.</span>
-          </p>
-          <p className="mt-8 font-display text-2xl font-medium leading-[1.35] text-white/80 sm:text-4xl">
-            At Queeny&apos;s Kitchen every plate is made with love and served with class, from the first order to the last bite.
-          </p>
-          <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-white/45 sm:text-lg">
-            We cook to order, so your meal reaches you hot and fresh. Order online, pay in seconds, and we will take care of the rest.
-          </p>
-          <div className="mt-12 overflow-hidden rounded-3xl border-2 border-gold/40">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.webp" alt="Queeny's Kitchen: made with love, served with class" width={1536} height={1024} loading="lazy" className="h-auto w-full" />
-          </div>
-        </div>
-      </section>
-
-      {/* Visit */}
-      <section id="visit" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20 sm:py-24">
-        <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-deep">Visit or get in touch</p>
-        <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">We would love to <span className="italic text-forest">feed you.</span></h2>
-        {contact.length > 0 && (
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {contact.map(({ icon: Icon, label, value, href }) => {
-              const body = (
-                <>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold"><Icon size={20} /></span>
-                  <span className="mt-4 block text-xs font-extrabold uppercase tracking-widest text-ink/45">{label}</span>
-                  <span className="mt-1 block break-words text-lg font-extrabold">{value}</span>
-                </>
-              );
-              return href ? <a key={label} href={href} className="rounded-3xl bg-white card-soft p-6 transition hover:shadow-[6px_6px_0_#06140d]">{body}</a> : <div key={label} className="rounded-3xl bg-white card-soft p-6">{body}</div>;
-            })}
-          </div>
-        )}
-        <div className="mt-10 flex flex-col items-center gap-5 rounded-[2rem] bg-forest px-6 py-12 text-center text-white">
-          <Crown size={44} />
-          <h3 className="font-display text-3xl font-semibold sm:text-4xl">Hungry? <span className="gold-text italic">Order now.</span></h3>
-          <p className="max-w-md text-sm font-medium text-silver/75">Pickup or delivery, mobile money or card. Your meal is made fresh as soon as you pay.</p>
-          <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-base font-extrabold text-ink shadow-[0_6px_0_#8a6508] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none">Start your order <ArrowUpRight size={18} /></Link>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-night px-5 py-10 text-silver/70">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5">
-          <Logo size={38} />
-          <p className="text-xs font-medium">&copy; {new Date().getFullYear()} {KITCHEN.name}. {KITCHEN.tagline}</p>
-          <div className="flex gap-5 text-xs font-bold">
-            <Link href={ORDER_URL} className="hover:text-gold">Order online</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
