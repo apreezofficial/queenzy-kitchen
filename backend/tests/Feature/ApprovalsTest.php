@@ -144,6 +144,7 @@ class ApprovalsTest extends ApiTestCase
     public function test_the_spin_response_includes_the_prize_value_for_the_wheel(): void
     {
         $biz = Business::where('slug', 'queenzy-kitchen')->first();
+        $biz->storefront->update(["spin_enabled" => true]);
         $biz->spinPrizes()->delete();
         $biz->spinPrizes()->create(['label' => 'GH₵ 5', 'kind' => 'amount', 'value' => 5, 'weight' => 1]);
 

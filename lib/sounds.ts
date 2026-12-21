@@ -10,6 +10,9 @@ let muted = typeof window !== "undefined" && localStorage.getItem(KEY) === "1";
 const listeners = new Set<() => void>();
 const last: Partial<Record<SoundName, number>> = {};
 
+/** Set by pages (the customer store) where sound is not switched on. Never saved. */
+let silenced = false;
+export const setSilenced = (v: boolean) => { silenced = v; };
 export const isMuted = () => muted;
 export const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 export function setMuted(v: boolean) {
@@ -65,7 +68,7 @@ function whoosh(c: AudioContext, t0: number, d = 0.28) {
 }
 
 export function play(name: SoundName) {
-  if (muted) return;
+  if (muted || silenced) return;
   const c = ac();
   if (!c || c.state !== "running") return;
   const now = performance.now();
@@ -120,7 +123,7 @@ export function play(name: SoundName) {
 
 /** Reads a message aloud (kitchen call-outs). Respects the sound mute switch. */
 export function speak(text: string) {
-  if (muted || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (muted || silenced || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.rate = 0.95;

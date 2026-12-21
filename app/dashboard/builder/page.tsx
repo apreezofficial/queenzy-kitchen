@@ -75,6 +75,15 @@ export default function Builder() {
           <option value="cafe">Cafe</option>
           <option value="retail">Retail</option>
         </select>
+        <label className={label}>Extras for customers</label>
+        <label className="flex items-start gap-3 rounded-2xl border border-ink/15 bg-white p-3 text-sm font-medium">
+          <input type="checkbox" className="mt-0.5 h-4 w-4" checked={store.spinEnabled === true} onChange={(e) => set("spinEnabled", e.target.checked)} />
+          <span><span className="block font-semibold">Show Play &amp; win</span><span className="text-xs text-ink/55">Customers can spin a wheel for a prize. Off by default.</span></span>
+        </label>
+        <label className="mt-2 flex items-start gap-3 rounded-2xl border border-ink/15 bg-white p-3 text-sm font-medium">
+          <input type="checkbox" className="mt-0.5 h-4 w-4" checked={store.soundEnabled === true} onChange={(e) => set("soundEnabled", e.target.checked)} />
+          <span><span className="block font-semibold">Show the sound button</span><span className="text-xs text-ink/55">Adds a volume button and click sounds on your store. Off by default.</span></span>
+        </label>
         <button onClick={publish} className={`btn mt-8 w-full ${saved ? "btn-white" : "btn-sun"}`}>{saved ? "Published" : "Publish changes"}</button>
       </aside>
       <div className="min-w-0 flex-1 overflow-y-auto bg-canvas text-ink">

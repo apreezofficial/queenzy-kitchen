@@ -16,6 +16,15 @@ class PublicStoreTest extends ApiTestCase
         $res->assertJsonPath('store.primary_color', '#0b4a2f');
     }
 
+    public function test_play_and_win_and_sounds_are_off_until_the_owner_turns_them_on(): void
+    {
+        $this->getJson('/api/stores/queenzy-kitchen')->assertOk()->assertJsonPath('store.spin_enabled', false)->assertJsonPath('store.sound_enabled', false);
+        $this->postJson('/api/stores/queenzy-kitchen/spin')->assertNotFound();
+
+        $this->putJson('/api/dashboard/storefront', ['spin_enabled' => true, 'sound_enabled' => true], $this->owner())->assertOk();
+        $this->getJson('/api/stores/queenzy-kitchen')->assertJsonPath('store.spin_enabled', true)->assertJsonPath('store.sound_enabled', true);
+    }
+
     public function test_unknown_store_404(): void
     {
         $this->getJson('/api/stores/nope')->assertNotFound();
@@ -55,6 +64,7 @@ class PublicStoreTest extends ApiTestCase
     {
         // Only a winning prize exists, so the spin is deterministic (and never hits the rate limit).
         $biz = Business::where('slug', 'queenzy-kitchen')->first();
+        $biz->storefront->update(["spin_enabled" => true]);
         $biz->spinPrizes()->delete();
         $biz->spinPrizes()->create(['label' => '10% OFF', 'kind' => 'percent', 'value' => 10, 'weight' => 1]);
         $token = $this->postJson('/api/stores/queenzy-kitchen/spin')->assertOk()->json('reward_token');
@@ -81,6 +91,7 @@ class PublicStoreTest extends ApiTestCase
     {
         // A free-item prize makes a single-item cart cost GH₵0, which is refused.
         $biz = Business::where('slug', 'queenzy-kitchen')->first();
+        $biz->storefront->update(["spin_enabled" => true]);
         $biz->spinPrizes()->delete();
         $biz->spinPrizes()->create(['label' => 'FREE ITEM', 'kind' => 'free_item', 'weight' => 1]);
         $token = $this->postJson('/api/stores/queenzy-kitchen/spin')->assertOk()->json('reward_token');

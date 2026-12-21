@@ -30,6 +30,8 @@ class StorefrontController extends DashboardController
             'primary_color' => ['sometimes', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'heading_font' => 'sometimes|in:sans,serif,mono',
             'is_published' => 'sometimes|boolean',
+            'spin_enabled' => 'sometimes|boolean',
+            'sound_enabled' => 'sometimes|boolean',
         ]);
 
         $b->update(array_intersect_key($d, array_flip(['name', 'type'])));

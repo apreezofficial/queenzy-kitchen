@@ -10,6 +10,8 @@ export type MenuItem = { id: string; name: string; price: number; category: stri
 export type StoreSettings = {
   slug: string; name: string; logo: string; headerImage: string; primaryColor: string;
   headingFont: "sans" | "serif" | "mono"; type: "restaurant" | "retail" | "cafe";
+  /** Off until the owner switches them on. */
+  spinEnabled?: boolean; soundEnabled?: boolean;
 };
 
 /** Order lifecycle. "placed" means paid and queued (the PRD's paid_queued). Unpaid orders never exist. */

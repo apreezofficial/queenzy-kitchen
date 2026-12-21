@@ -9,6 +9,7 @@ import { ghs, useCart } from "@/lib/cart";
 import SpinWheel from "./SpinWheel";
 import ProductModal from "@/components/ProductModal";
 import SoundToggle from "@/components/SoundToggle";
+import { setSilenced } from "@/lib/sounds";
 
 const fonts = { sans: "font-sans", serif: "font-serif", mono: "font-mono" } as const;
 
@@ -18,6 +19,9 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
   const [q, setQ] = useState("");
   const [spin, setSpin] = useState(false);
   const [open, setOpen] = useState<MenuItem | null>(null);
+  // Sounds and Play & win only exist here when the owner has switched them on.
+  const soundOn = store.soundEnabled === true, spinOn = store.spinEnabled === true;
+  useEffect(() => { setSilenced(!soundOn && !preview); return () => setSilenced(false); }, [soundOn, preview]);
   // Remember a verified table QR for checkout.
   useEffect(() => {
     if (tableInfo && !preview) sessionStorage.setItem(`pasta:table:${store.slug}`, JSON.stringify(tableInfo));
@@ -55,10 +59,10 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
               <span className="flex items-center gap-1"><ShieldCheck size={13} /> MoMo &amp; card</span>
             </p>
           </div>
-          {!preview && (
+          {!preview && (soundOn || spinOn) && (
             <div className="flex w-full gap-2 sm:w-auto">
-              <SoundToggle className="!h-[38px] !w-[38px] shrink-0" />
-              <button onClick={() => setSpin(true)} className="btn btn-sun btn-sm flex-1 sm:flex-none"><Gift size={15} /> Play &amp; win</button>
+              {soundOn && <SoundToggle className="!h-[38px] !w-[38px] shrink-0" />}
+              {spinOn && <button onClick={() => setSpin(true)} className="btn btn-sun btn-sm flex-1 sm:flex-none"><Gift size={15} /> Play &amp; win</button>}
             </div>
           )}
         </div>
@@ -124,7 +128,7 @@ export default function Storefront({ store, menu, preview = false, tableInfo = n
         </Link>
       )}
       {open && <ProductModal item={open} extras={extras} brand={brand} onClose={() => setOpen(null)} onAdd={(ids) => !preview && addMany(ids)} />}
-      {spin && <SpinWheel onClose={() => setSpin(false)} slug={store.slug} />}
+      {spin && spinOn && <SpinWheel onClose={() => setSpin(false)} slug={store.slug} />}
     </div>
   );
 }

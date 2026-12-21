@@ -92,7 +92,7 @@ export async function lvStoreData(slug: string) {
   const item = (p: any, extra = false) => ({ id: String(p.id), name: p.name, price: Number(p.price), category: extra ? "Extras" : cats.get(p.category_id) ?? "Menu", image: p.image_url ?? "", description: p.description ?? "", barcode: p.barcode ?? undefined, station: p.station ?? undefined });
   const s = r.data.store;
   return {
-    store: { slug: s.slug as string, name: s.name as string, logo: (s.logo_url ?? "") as string, headerImage: (s.header_image_url ?? "") as string, primaryColor: (s.primary_color ?? "#0c513f") as string, headingFont: (s.heading_font ?? "sans") as "sans" | "serif" | "mono", type: s.type as "restaurant" | "retail" | "cafe" },
+    store: { slug: s.slug as string, name: s.name as string, logo: (s.logo_url ?? "") as string, headerImage: (s.header_image_url ?? "") as string, primaryColor: (s.primary_color ?? "#0c513f") as string, headingFont: (s.heading_font ?? "sans") as "sans" | "serif" | "mono", type: s.type as "restaurant" | "retail" | "cafe", spinEnabled: s.spin_enabled === true, soundEnabled: s.sound_enabled === true },
     menu: [...(r.data.products ?? []).map((p: any) => item(p)), ...(r.data.extras ?? []).map((p: any) => item(p, true))],
   };
 }
@@ -108,13 +108,13 @@ export async function lvTableValid(slug: string, table: string, t: string) {
 }
 
 export async function lvStorePut(body: any) {
-  const map: Record<string, string> = { name: "name", type: "type", logo: "logo_url", headerImage: "header_image_url", primaryColor: "primary_color", headingFont: "heading_font" };
+  const map: Record<string, string> = { name: "name", type: "type", logo: "logo_url", headerImage: "header_image_url", primaryColor: "primary_color", headingFont: "heading_font", spinEnabled: "spin_enabled", soundEnabled: "sound_enabled" };
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(map)) if (k in body) out[v] = body[k] === "" ? null : body[k];
   const r = await auth("/dashboard/storefront", { method: "PUT", body: out });
   if (r.status !== 200) return fail(r);
   const b = r.data.business, s = r.data.storefront ?? {};
-  return json({ store: { slug: b.slug, name: b.name, logo: s.logo_url ?? "", headerImage: s.header_image_url ?? "", primaryColor: s.primary_color, headingFont: s.heading_font, type: b.type } });
+  return json({ store: { slug: b.slug, name: b.name, logo: s.logo_url ?? "", headerImage: s.header_image_url ?? "", primaryColor: s.primary_color, headingFont: s.heading_font, type: b.type, spinEnabled: s.spin_enabled === true, soundEnabled: s.sound_enabled === true } });
 }
 
 export async function lvNowServing(slug: string) {
