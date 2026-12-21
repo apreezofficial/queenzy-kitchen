@@ -11,7 +11,6 @@ It is a single kitchen, not a multi-tenant product: there is no sign-up. The own
 | `backend/` (Laravel 13) | API, payments, orders, kitchen, SQLite | cPanel |
 
 ## Run it locally
-
 ```bash
 # 1. API
 cd backend
