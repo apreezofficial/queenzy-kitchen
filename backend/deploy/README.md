@@ -16,7 +16,7 @@ cp .env.production.example .env
 nano .env        # fill in the blanks: Paystack, Pusher, KITCHEN_* (APP_URL, FRONTEND_URL and CORS are already set)
 WEB_DIR=$HOME/api.queenyskitchen.com bash deploy/cpanel-deploy.sh      # use your API domain's document root
 php artisan key:generate --force && php artisan config:cache
-php artisan kitchen:install --owner-name="Queenzy" --owner-email=you@example.com
+php artisan kitchen:install --owner-name="Queeny" --owner-email=you@example.com
 ```
 
 3. Check it: `curl https://api.queenyskitchen.com/api/health` should answer with `"status":"ok"`.

@@ -15,7 +15,7 @@ export function ogCard({ tag, title, sub, accent, bg = "#0b4a2f", footer }: Card
         <div style={{ position: "absolute", right: 90, bottom: -170, width: 340, height: 340, borderRadius: 340, background: accent, opacity: 0.14, display: "flex" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ width: 56, height: 56, borderRadius: 16, background: accent, display: "flex", alignItems: "center", justifyContent: "center", color: "#04170f", fontSize: 34, fontWeight: 800 }}>Q</div>
-          <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: -0.5 }}>Queenzy&apos;s Kitchen</div>
+          <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: -0.5 }}>Queeny&apos;s Kitchen</div>
           <div style={{ marginLeft: 12, padding: "8px 20px", borderRadius: 999, border: `2px solid ${accent}`, color: accent, fontSize: 24, fontWeight: 700, display: "flex" }}>{tag}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 960 }}>

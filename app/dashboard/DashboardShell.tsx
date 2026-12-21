@@ -88,7 +88,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-dvh bg-canvas text-ink print:block print:h-auto">
       <aside className="hidden w-64 shrink-0 flex-col overflow-y-auto bg-night p-4 text-white md:flex print:hidden">
-        <Link href="/" aria-label="Queenzy's Kitchen home" className="px-2 pt-2"><Logo /></Link>
+        <Link href="/" aria-label="Queeny's Kitchen home" className="px-2 pt-2"><Logo /></Link>
         <p className="mb-2 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">Workspace</p>
         <nav className="space-y-0.5">
           {items.map(([href, label, Icon]) => {

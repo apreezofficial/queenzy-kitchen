@@ -132,7 +132,7 @@ type DB = {
 const g = globalThis as unknown as { __pasta?: DB };
 export const db: DB = (g.__pasta ??= {
   stores: new Map<string, StoreSettings>([
-    ["queenzy-kitchen", { slug: "queenzy-kitchen", name: "Queenzy's Kitchen", logo: "", headerImage: img("photo-1555939594-58d7cb561ad1"), primaryColor: "#1fb57a", headingFont: "sans", type: "restaurant" }],
+    ["queenzy-kitchen", { slug: "queenzy-kitchen", name: "Queeny's Kitchen", logo: "", headerImage: img("photo-1555939594-58d7cb561ad1"), primaryColor: "#1fb57a", headingFont: "sans", type: "restaurant" }],
   ]),
   orders: new Map(),
   seq: 98070,

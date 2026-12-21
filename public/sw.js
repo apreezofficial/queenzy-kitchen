@@ -1,4 +1,4 @@
-// Queenzy's Kitchen service worker: offline app shell, Pusher Beams push notifications and notification clicks.
+// Queeny's Kitchen service worker: offline app shell, Pusher Beams push notifications and notification clicks.
 importScripts("https://js.pusher.com/beams/service-worker.js");
 const CACHE = "queenzy-v1";
 const SHELL = ["/", "/dashboard", "/dashboard/kitchen", "/manifest.webmanifest", "/icons/icon.svg"];

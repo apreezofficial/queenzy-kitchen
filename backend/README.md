@@ -1,10 +1,10 @@
-# Queenzy's Kitchen API (Laravel 13 + Sanctum)
+# Queeny's Kitchen API (Laravel 13 + Sanctum)
 
 Multi-tenant REST API. **Not yet connected to the Next.js frontend**, which still uses its in-memory demo routes in `app/api` (same rules, same behaviour, see `docs/PRD-STATUS.md`).
 
 ```bash
 composer install && cp .env.example .env && php artisan key:generate
-php artisan migrate --seed      # seeds the "Queenzy's Kitchen" demo (owner@queenzy.test / password, dev only)
+php artisan migrate --seed      # seeds the "Queeny's Kitchen" demo (owner@queenzy.test / password, dev only)
 php artisan serve               # http://localhost:8000
 php artisan test                # 80 feature tests
 php artisan schedule:work       # runs outbox:publish every minute (or add `schedule:run` to cron)

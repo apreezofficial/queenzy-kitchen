@@ -1,7 +1,7 @@
 {
-  "name": "Queenzy's Kitchen",
-  "short_name": "Queenzy's",
-  "description": "Queenzy's Kitchen: made with love, served with class. Order online and run the kitchen from the POS.",
+  "name": "Queeny's Kitchen",
+  "short_name": "Queeny's",
+  "description": "Queeny's Kitchen: made with love, served with class. Order online and run the kitchen from the POS.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",

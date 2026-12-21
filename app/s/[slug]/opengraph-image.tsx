@@ -13,7 +13,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const store = await getStoreSettings(slug);
   const brand = store?.primaryColor ?? "#0c513f";
-  const name = store?.name ?? "Queenzy's Kitchen store";
+  const name = store?.name ?? "Queeny's Kitchen store";
   const header = store ? usableImage(store.headerImage) : "";
   const logo = store ? usableImage(store.logo) : "";
   const kind = store ? KIND[store.type] ?? "Store" : "Store";
@@ -35,7 +35,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
             <div style={{ display: "flex", padding: "14px 34px", borderRadius: 999, background: "#ffffff", color: "#0d1512", fontSize: 28, fontWeight: 800 }}>Order now</div>
-            <div style={{ display: "flex", fontSize: 24, color: "#c3d0ca" }}>Powered by Queenzy&apos;s Kitchen</div>
+            <div style={{ display: "flex", fontSize: 24, color: "#c3d0ca" }}>Powered by Queeny&apos;s Kitchen</div>
           </div>
         </div>
         {header ? <img src={header} alt="" width={400} height={502} style={{ width: 400, height: 502, borderRadius: 36, objectFit: "cover", border: "6px solid rgba(255,255,255,0.9)" }} /> : (

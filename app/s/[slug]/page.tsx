@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const store = await getStoreSettings(slug);
   if (!store) return { title: "Store not found", robots: { index: false, follow: false } };
   const title = `${store.name} | Order online`;
-  const description = `Order from ${store.name}, a ${KIND[store.type] ?? "store"} on Queenzy's Kitchen. Browse the menu, pay securely with mobile money or card, and track your order live.`;
+  const description = `Order from ${store.name}, a ${KIND[store.type] ?? "store"} on Queeny's Kitchen. Browse the menu, pay securely with mobile money or card, and track your order live.`;
   const path = `/s/${slug}`;
   return {
     title: { absolute: title },

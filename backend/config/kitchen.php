@@ -3,7 +3,7 @@
 return [
     // The one kitchen this install runs. `php artisan kitchen:install` creates it.
     'business' => [
-        'name' => env('KITCHEN_NAME', "Queenzy's Kitchen"),
+        'name' => env('KITCHEN_NAME', "Queeny's Kitchen"),
         'slug' => env('KITCHEN_SLUG', 'queenzy-kitchen'),
         'phone' => env('KITCHEN_PHONE'),
         'city' => env('KITCHEN_CITY'),

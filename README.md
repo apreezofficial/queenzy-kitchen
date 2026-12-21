@@ -1,6 +1,6 @@
-# Queenzy's Kitchen
+# Queeny's Kitchen
 
-The website and web POS for **Queenzy's Kitchen**: a landing page, online ordering with Paystack (mobile money and card), and the staff POS (terminal, kitchen display, tables, pickup, reports, payments, menu, storefront and QR menus).
+The website and web POS for **Queeny's Kitchen**: a landing page, online ordering with Paystack (mobile money and card), and the staff POS (terminal, kitchen display, tables, pickup, reports, payments, menu, storefront and QR menus).
 
 It is a single kitchen, not a multi-tenant product: there is no sign-up. The owner and staff accounts are created from the command line.
 
@@ -47,7 +47,7 @@ Never run the demo seeder in production. Instead:
 ```bash
 cd backend
 php artisan migrate --force
-php artisan kitchen:install --owner-name="Queenzy" --owner-email=you@example.com   # asks for the password
+php artisan kitchen:install --owner-name="Queeny" --owner-email=you@example.com   # asks for the password
 php artisan kitchen:install --owner-email=you@example.com --owner-pin=4321          # set or change the manager PIN
 php artisan kitchen:user "Efua" efua@example.com cashier                            # add staff: owner, manager, cashier, waiter, kitchen
 ```

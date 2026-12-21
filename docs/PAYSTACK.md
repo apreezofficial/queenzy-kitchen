@@ -1,6 +1,6 @@
 # Paystack setup
 
-Queenzy's Kitchen takes payments through Paystack (Ghana: GHS, mobile money and card). The same rules apply in the Next.js app and in the Laravel API: **an order is created only after the server has verified the payment with Paystack.**
+Queeny's Kitchen takes payments through Paystack (Ghana: GHS, mobile money and card). The same rules apply in the Next.js app and in the Laravel API: **an order is created only after the server has verified the payment with Paystack.**
 
 ## How a payment flows
 1. The customer (or a cashier, for mobile money and card) creates a checkout. The server prices it in pesewas.

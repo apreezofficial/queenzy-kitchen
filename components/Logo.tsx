@@ -1,4 +1,4 @@
-/** Crown mark from the Queenzy's Kitchen logo, drawn as SVG so it stays sharp at any size. */
+/** Crown mark from the Queeny's Kitchen logo, drawn as SVG so it stays sharp at any size. */
 export function Crown({ className = "", size = 24 }: { className?: string; size?: number }) {
   return (
     <svg viewBox="0 0 64 48" width={size} height={size * 0.75} className={className} aria-hidden="true">
@@ -18,7 +18,7 @@ export function Crown({ className = "", size = 24 }: { className?: string; size?
   );
 }
 
-/** Wordmark: crown in an emerald tile, "Queenzy's" in script-style serif italic, KITCHEN tracked underneath. `dark` = for use on light backgrounds. */
+/** Wordmark: crown in an emerald tile, "Queeny's" in script-style serif italic, KITCHEN tracked underneath. `dark` = for use on light backgrounds. */
 export default function Logo({ dark = false, size = 40 }: { dark?: boolean; size?: number }) {
   return (
     <span className="inline-flex items-center gap-2.5">
@@ -26,7 +26,7 @@ export default function Logo({ dark = false, size = 40 }: { dark?: boolean; size
         <Crown size={size * 0.62} />
       </span>
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[1.35rem] font-semibold italic tracking-tight ${dark ? "text-forest" : "gold-text"}`}>Queenzy&apos;s</span>
+        <span className={`font-display text-[1.35rem] font-semibold italic tracking-tight ${dark ? "text-forest" : "gold-text"}`}>Queeny&apos;s</span>
         <span className={`mt-1 text-[0.6rem] font-bold uppercase tracking-[0.42em] ${dark ? "text-ink/70" : "text-silver"}`}>Kitchen</span>
       </span>
     </span>

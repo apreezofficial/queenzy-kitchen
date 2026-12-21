@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Queenzy's Kitchen";
+export const SITE_NAME = "Queeny's Kitchen";
 export const SITE_HOST = "queenyskitchen.com";
 export const SITE_TAGLINE = "Made with love, served with class";
 

@@ -7,7 +7,7 @@ use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-/** Local demo data that mirrors the Next.js demo store (Queenzy's Kitchen). Dev only: password is "password". */
+/** Local demo data that mirrors the Next.js demo store (Queeny's Kitchen). Dev only: password is "password". */
 class DemoSeeder extends Seeder
 {
     /** A real EAN-13: 12 digits plus the check digit, so printed codes actually scan. */
@@ -24,7 +24,7 @@ class DemoSeeder extends Seeder
         $img = fn (string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=600&q=70";
 
         $b = Business::updateOrCreate(['slug' => 'queenzy-kitchen'], [
-            'name' => 'Queenzy\'s Kitchen', 'type' => 'restaurant', 'phone' => '0545514179', 'city' => 'Accra', 'plan' => 'yearly',
+            'name' => 'Queeny\'s Kitchen', 'type' => 'restaurant', 'phone' => '0545514179', 'city' => 'Accra', 'plan' => 'yearly',
         ]);
         $b->storefront()->updateOrCreate([], [
             'header_image_url' => $img('photo-1555939594-58d7cb561ad1'), 'primary_color' => '#0b4a2f', 'heading_font' => 'sans',

@@ -1,6 +1,6 @@
 // The one kitchen this site is for. Contact details come from environment variables so nothing is invented: anything left empty is simply not shown.
 export const KITCHEN = {
-  name: "Queenzy's Kitchen",
+  name: "Queeny's Kitchen",
   slug: process.env.KITCHEN_SLUG || "queenzy-kitchen",
   tagline: "Made with love, served with class.",
   phone: process.env.KITCHEN_PHONE || "",

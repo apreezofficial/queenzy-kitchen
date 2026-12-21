@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys Queenzy's Kitchen API on cPanel. Same pattern as the other Geeks-Global API repos, adapted to SQLite and the split
+# Deploys Queeny's Kitchen API on cPanel. Same pattern as the other Geeks-Global API repos, adapted to SQLite and the split
 # layout used here: the app lives in APP_DIR (outside the web root) and only public/ is served from WEB_DIR.
 #
 #   bash deploy/cpanel-deploy.sh

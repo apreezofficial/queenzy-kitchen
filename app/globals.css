@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Palette sampled from the Queenzy's Kitchen logo: deep emerald, gold, silver. */
+  /* Palette sampled from the Queeny's Kitchen logo: deep emerald, gold, silver. */
   --color-ink: #06140d;
   --color-forest: #0b4a2f;
   --color-forest-deep: #052e1c;

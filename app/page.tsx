@@ -78,7 +78,7 @@ export default async function Home() {
       {/* Nav */}
       <header className="sticky top-0 z-50 border-b border-gold/25 bg-night">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" aria-label="Queenzy's Kitchen home"><Logo size={42} /></Link>
+          <Link href="/" aria-label="Queeny's Kitchen home"><Logo size={42} /></Link>
           <div className="hidden items-center gap-8 text-sm font-semibold text-silver/80 md:flex">
             {NAV.map(([l, h]) => <a key={h} href={h} className="transition hover:text-gold">{l}</a>)}
           </div>
@@ -202,14 +202,14 @@ export default async function Home() {
             Good food deserves <span className="gold-text italic">good service.</span>
           </p>
           <p className="mt-8 font-display text-2xl font-medium leading-[1.35] text-white/80 sm:text-4xl">
-            At Queenzy&apos;s Kitchen every plate is made with love and served with class, from the first order to the last bite.
+            At Queeny&apos;s Kitchen every plate is made with love and served with class, from the first order to the last bite.
           </p>
           <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-white/45 sm:text-lg">
             We cook to order, so your meal reaches you hot and fresh. Order online, pay in seconds, and we will take care of the rest.
           </p>
           <div className="mt-12 overflow-hidden rounded-3xl border-2 border-gold/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.webp" alt="Queenzy's Kitchen: made with love, served with class" width={1536} height={1024} loading="lazy" className="h-auto w-full" />
+            <img src="/logo.webp" alt="Queeny's Kitchen: made with love, served with class" width={1536} height={1024} loading="lazy" className="h-auto w-full" />
           </div>
         </div>
       </section>

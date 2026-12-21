@@ -9,15 +9,15 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"], weight: ["500", "600", "700"] });
 
-const DESC = "Fresh, home-style meals made with love and served with class. Order online from Queenzy's Kitchen for pickup or delivery, and pay with mobile money or card.";
-const TITLE = "Queenzy's Kitchen: Made with love, served with class";
+const DESC = "Fresh, home-style meals made with love and served with class. Order online from Queeny's Kitchen for pickup or delivery, and pay with mobile money or card.";
+const TITLE = "Queeny's Kitchen: Made with love, served with class";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: TITLE, template: "%s | Queenzy's Kitchen" },
+  title: { default: TITLE, template: "%s | Queeny's Kitchen" },
   description: DESC,
   applicationName: SITE_NAME,
-  keywords: ["Queenzy's Kitchen", "Queeny's Kitchen", "queenyskitchen", "order food online", "home-style meals", "restaurant", "food delivery", "pickup", "mobile money", "Ghana"],
+  keywords: ["Queeny's Kitchen", "Queeny's Kitchen", "queenyskitchen", "order food online", "home-style meals", "restaurant", "food delivery", "pickup", "mobile money", "Ghana"],
   category: "food",
   authors: [{ name: SITE_NAME, url: siteUrl() }],
   creator: SITE_NAME,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, title: TITLE, description: DESC, url: "/", locale: "en_GH" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Queenzy's Kitchen", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Queeny's Kitchen", statusBarStyle: "black-translucent" },
   icons: { icon: "/icons/icon.svg", apple: "/icons/icon.svg" },
 };
 
