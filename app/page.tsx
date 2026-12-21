@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import OrderingDemo from "@/components/OrderingDemo";
 import { MENU } from "@/lib/db";
 import { KITCHEN, ORDER_URL } from "@/lib/kitchen";
@@ -72,7 +73,7 @@ export default async function Home() {
             Fresh, home-style meals made to order. Order online for pickup or delivery, pay with mobile money or card, and follow your order live.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: ".24s" }}>
-            <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-base font-extrabold text-ink shadow-[0_6px_0_#8a6508] transition hover:-translate-y-0.5 hover:bg-gold-light active:translate-y-1 active:shadow-none">Order now <ArrowUpRight size={18} /></Link>
+            <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-base font-extrabold text-ink transition hover:bg-gold-light">Order now <ArrowUpRight size={18} /></Link>
             <Link href={ORDER_URL} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-base font-bold text-white transition hover:bg-white/10">See the menu</Link>
           </div>
         </div>
@@ -101,7 +102,7 @@ export default async function Home() {
         {dishes.length > 0 ? (
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {dishes.map((d) => (
-              <Link key={d.id} href={ORDER_URL} className="group overflow-hidden rounded-3xl bg-white card-soft transition hover:shadow-[6px_6px_0_#06140d]">
+              <Link key={d.id} href={ORDER_URL} className="group overflow-hidden rounded-3xl bg-white card-soft transition">
                 <div className="aspect-[4/3] overflow-hidden bg-mint">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={d.image} alt={d.name} loading="lazy" className="h-full w-full object-cover" />
@@ -149,7 +150,7 @@ export default async function Home() {
           { href: "/about", title: "About us", text: "Good food, made to order, served with class." },
           { href: "/visit", title: "Visit us", text: "Find us, opening hours and how to reach us." },
         ].map((c) => (
-          <Link key={c.href} href={c.href} className="rounded-3xl bg-white card-soft p-6 transition hover:shadow-[6px_6px_0_#06140d]">
+          <Link key={c.href} href={c.href} className="rounded-3xl bg-white card-soft p-6 transition">
             <span className="text-lg font-extrabold">{c.title} <ArrowUpRight size={16} className="inline" /></span>
             <span className="mt-2 block text-sm font-medium text-ink/65">{c.text}</span>
           </Link>
@@ -157,6 +158,7 @@ export default async function Home() {
       </section>
 
       <SiteFooter />
+      <WhatsAppButton />
     </main>
   );
 }

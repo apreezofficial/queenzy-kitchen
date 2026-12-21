@@ -7,7 +7,7 @@ export type ContactItem = { icon: typeof Mail; label: string; value: string; hre
 export function contactItems(): ContactItem[] {
   const ig = KITCHEN.instagram;
   return [
-    KITCHEN.address && { icon: MapPin, label: "Find us", value: KITCHEN.address },
+    KITCHEN.address && { icon: MapPin, label: "Find us", value: KITCHEN.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${KITCHEN.name} ${KITCHEN.address}`)}` },
     KITCHEN.hours && { icon: Clock, label: "Opening hours", value: KITCHEN.hours },
     KITCHEN.phone && { icon: Phone, label: "Call", value: KITCHEN.phone, href: `tel:${KITCHEN.phone.replace(/[^\d+]/g, "")}` },
     KITCHEN.whatsapp && { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${KITCHEN.whatsapp}` },

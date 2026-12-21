@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Menu as MenuIcon } from "lucide-react";
 import Logo from "@/components/Logo";
-import { ORDER_URL } from "@/lib/kitchen";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { KITCHEN, ORDER_URL } from "@/lib/kitchen";
 
 /** Real pages, so every link works on its own and can be shared. */
 export const SITE_LINKS = [
@@ -20,7 +21,7 @@ export function SiteHeader() {
           {SITE_LINKS.map((l) => <Link key={l.href} href={l.href} className="transition hover:text-gold">{l.label}</Link>)}
         </div>
         <div className="flex items-center gap-2">
-          <Link href={ORDER_URL} className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-gold-light">Order now <ArrowUpRight size={15} /></Link>
+          <Link href={ORDER_URL} className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-extrabold text-ink transition hover:bg-gold-light">Order now <ArrowUpRight size={15} /></Link>
           <details className="relative md:hidden">
             <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white [&::-webkit-details-marker]:hidden" aria-label="Open menu"><MenuIcon size={18} /></summary>
             <div className="absolute right-0 top-12 w-52 rounded-2xl border border-white/15 bg-night-2 p-2 shadow-xl">
@@ -43,6 +44,11 @@ export function SiteFooter() {
           {SITE_LINKS.map((l) => <Link key={l.href} href={l.href} className="hover:text-gold">{l.label}</Link>)}
         </div>
       </div>
+      <div className="mx-auto mt-6 flex max-w-6xl flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs font-semibold">
+        {KITCHEN.phone && <a href={`tel:${KITCHEN.phone.replace(/[^\d+]/g, "")}`} className="hover:text-gold">Call {KITCHEN.phone}</a>}
+        {KITCHEN.whatsapp && <a href={`https://wa.me/${KITCHEN.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">WhatsApp</a>}
+        {KITCHEN.address && <span>{KITCHEN.address}</span>}
+      </div>
     </footer>
   );
 }
@@ -54,6 +60,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <SiteHeader />
       {children}
       <SiteFooter />
+      <WhatsAppButton />
     </main>
   );
 }

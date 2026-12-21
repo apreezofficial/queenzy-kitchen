@@ -45,7 +45,7 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 
 /* Surfaces: borderless white cards with a soft shadow. They do not move, lift or zoom. */
 .nb { border: 0; border-radius: 20px; box-shadow: 0 1px 2px rgba(6,20,13,.05), 0 8px 24px -14px rgba(6,20,13,.18); }
-.nb-shadow { box-shadow: 0 1px 2px rgba(6,20,13,.05), 0 18px 44px -20px rgba(6,20,13,.28); }
+.nb-shadow { box-shadow: 0 1px 2px rgba(6,20,13,.06); }
 .nb-lift { cursor: pointer; }
 
 .btn {
@@ -54,7 +54,7 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
   border: 1px solid transparent; cursor: pointer; white-space: nowrap;
   transition: background .18s, box-shadow .18s, transform .12s, border-color .18s;
 }
-.btn:hover { box-shadow: 0 8px 18px -10px rgba(6,20,13,.45); }
+.btn:hover { box-shadow: none; }
 .btn:active { transform: scale(.98); box-shadow: none; }
 .btn:disabled { opacity: .5; pointer-events: none; }
 .btn-green { background: var(--color-forest); color: #fff; }
@@ -117,4 +117,4 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 }
 
 /* Landing cards: borderless, with a soft shadow for depth. Static: no lift, no zoom. */
-.card-soft { box-shadow: 0 1px 2px rgba(6,20,13,.05), 0 14px 32px -18px rgba(6,20,13,.28); }
+.card-soft { box-shadow: 0 1px 2px rgba(6,20,13,.06); }

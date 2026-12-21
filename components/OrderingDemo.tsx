@@ -104,8 +104,8 @@ export default function OrderingDemo() {
               <div className="flex justify-between border-t-2 border-ink/10 pt-2 text-base font-extrabold"><span>Total</span><span>GH₵130.00</span></div>
             </div>
             <div className="mt-4 flex gap-2 text-xs font-extrabold">
-              <button ref={momoBtn} type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("momo")} aria-pressed={method === "momo"} className={`rounded-full px-3 py-1.5 transition ${method === "momo" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Mobile money</button>
-              <button type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("card")} aria-pressed={method === "card"} className={`rounded-full px-3 py-1.5 transition ${method === "card" ? "bg-gold shadow-[2px_2px_0_#06140d]" : "bg-white hover:bg-butter"}`}>Card</button>
+              <button ref={momoBtn} type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("momo")} aria-pressed={method === "momo"} className={`rounded-full px-3 py-1.5 transition ${method === "momo" ? "bg-gold" : "bg-white hover:bg-butter"}`}>Mobile money</button>
+              <button type="button" aria-disabled={pay !== "idle"} onClick={() => pay === "idle" && setMethod("card")} aria-pressed={method === "card"} className={`rounded-full px-3 py-1.5 transition ${method === "card" ? "bg-gold" : "bg-white hover:bg-butter"}`}>Card</button>
             </div>
             <button ref={payBtn} type="button" onClick={payNow} aria-disabled={!method || pay !== "idle"} className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-extrabold transition ${pay === "paid" ? "bg-leaf text-ink" : method ? "bg-ink text-white hover:bg-forest" : "bg-ink/10 text-ink/40"}`}>
               {pay === "paying" ? <><Loader2 size={16} className="animate-spin" /> Confirming with your provider…</> : pay === "paid" ? <><Check size={16} /> Payment confirmed</> : <>Pay GH₵130.00</>}
