@@ -2,7 +2,7 @@
 
 The website and web POS for **Queeny's Kitchen**: a landing page, online ordering with Paystack (mobile money and card), and the staff POS (terminal, kitchen display, tables, pickup, reports, payments, menu, storefront and QR menus).
 
-It is a single kitchen, not a multi-tenant product: there is no sign-up. The owner and staff accounts are created from the command line.
+It is a single kitchen, not a multi-tenant product: there is no sign-up. The owner \and staff accounts are created from the command line.
 
 | Folder | What | Where it runs |
 
