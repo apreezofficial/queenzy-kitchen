@@ -17,9 +17,9 @@ class ReportsAndOutboxTest extends ApiTestCase
 
         // GH₵240 cash, then a card sale paid through the gateway, then a partial cash refund.
         $cash = $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => [
-            ['product_id' => $this->product('Grilled Quarter Chicken')->id, 'quantity' => 1], ['product_id' => $this->product('Jollof Rice with Chicken')->id, 'quantity' => 1],
+            ['product_id' => $this->product('Grilled Quarter Chicken')->id, 'quantity' => 3],
         ]], $h)->assertCreated()->json('data');
-        $this->paid($this->items('Fufu with Light Soup', 2)); // GH₵120 by mobile money
+        $this->paid($this->items('Banku with Tilapia', 2)); // GH₵120 by mobile money
         $this->postJson("/api/dashboard/orders/{$cash['id']}/refund", ['reason' => 'Cold', 'amount_minor' => 4000], $h)->assertOk();
 
         $x1 = $this->getJson('/api/dashboard/reports/x', $h)->assertOk()->json();

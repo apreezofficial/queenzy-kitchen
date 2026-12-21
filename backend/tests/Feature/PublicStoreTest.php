@@ -11,7 +11,7 @@ class PublicStoreTest extends ApiTestCase
     public function test_store_lists_menu_and_extras_separately(): void
     {
         $res = $this->getJson('/api/stores/queenzy-kitchen')->assertOk();
-        $this->assertCount(10, $res->json('products'));
+        $this->assertCount(13, $res->json('products')); // the 12 starter plates plus the test-only Banku
         $this->assertCount(4, $res->json('extras'));
         $res->assertJsonPath('store.primary_color', '#0b4a2f');
     }
@@ -37,13 +37,13 @@ class PublicStoreTest extends ApiTestCase
 
     public function test_prices_come_from_the_database_with_code_and_points(): void
     {
-        $res = $this->intent($this->items('Jollof Rice with Chicken'), ['discount_code' => 'welcome', 'points_used' => 100, 'total_minor' => 1])->assertCreated();
+        $res = $this->intent($this->items('Grilled Quarter Chicken', 2), ['discount_code' => 'welcome', 'points_used' => 100, 'total_minor' => 1])->assertCreated();
 
         // 16000 - 1000 (100 points) - 1600 (10% WELCOME) = 13400 pesewas. The client-sent total is ignored.
         $res->assertJsonPath('intent.total_minor', 13400)->assertJsonPath('intent.status', 'awaiting_payment');
         $this->assertSame(0, Order::count(), 'an intent is not an order');
 
-        $this->paid($this->items('Jollof Rice with Chicken'), ['discount_code' => 'welcome', 'points_used' => 100]);
+        $this->paid($this->items('Grilled Quarter Chicken', 2), ['discount_code' => 'welcome', 'points_used' => 100]);
         $order = Order::firstOrFail();
         $this->assertSame('134.00', $order->total);
         $this->assertStringStartsWith('ORD-', $order->code);
@@ -57,7 +57,7 @@ class PublicStoreTest extends ApiTestCase
         $foreign = $other->products()->create(['name' => 'X', 'price' => 1]);
 
         $this->intent([['product_id' => $foreign->id, 'quantity' => 1]])->assertUnprocessable();
-        $this->intent($this->items('Fufu with Light Soup'), ['discount_code' => 'NOPE'])->assertUnprocessable()->assertJsonValidationErrors('discount_code');
+        $this->intent($this->items('Banku with Tilapia'), ['discount_code' => 'NOPE'])->assertUnprocessable()->assertJsonValidationErrors('discount_code');
     }
 
     public function test_spin_reward_token_is_single_use(): void
@@ -70,8 +70,8 @@ class PublicStoreTest extends ApiTestCase
         $token = $this->postJson('/api/stores/queenzy-kitchen/spin')->assertOk()->json('reward_token');
         $this->assertNotNull($token);
 
-        $first = $this->intent($this->items('Fufu with Light Soup', 2), ['reward_token' => $token])->assertCreated()->json('intent.total_minor');
-        $second = $this->intent($this->items('Fufu with Light Soup', 2), ['reward_token' => $token, 'customer_phone' => '0241111111'])->assertCreated()->json('intent.total_minor');
+        $first = $this->intent($this->items('Banku with Tilapia', 2), ['reward_token' => $token])->assertCreated()->json('intent.total_minor');
+        $second = $this->intent($this->items('Banku with Tilapia', 2), ['reward_token' => $token, 'customer_phone' => '0241111111'])->assertCreated()->json('intent.total_minor');
 
         $this->assertLessThan(12000, $first);
         $this->assertSame(12000, $second, 'a reward can only be used once');
@@ -79,7 +79,7 @@ class PublicStoreTest extends ApiTestCase
 
     public function test_customer_tracks_by_private_checkout_id_not_order_number(): void
     {
-        $id = $this->paid($this->items('Fufu with Light Soup', 2));
+        $id = $this->paid($this->items('Banku with Tilapia', 2));
 
         $res = $this->getJson("/api/checkouts/$id")->assertOk()->assertJsonPath('order.status', 'placed')->assertJsonPath('intent.status', 'paid');
         $this->assertNull($res->json('order.collection_code'), 'the collection code is only shown once the order is ready');
@@ -97,8 +97,8 @@ class PublicStoreTest extends ApiTestCase
         $token = $this->postJson('/api/stores/queenzy-kitchen/spin')->assertOk()->json('reward_token');
         $this->assertNotNull($token);
 
-        $this->intent($this->items('Fufu with Light Soup', 1), ['reward_token' => $token])->assertUnprocessable();
+        $this->intent($this->items('Banku with Tilapia', 1), ['reward_token' => $token])->assertUnprocessable();
         // The same reward still works on a bigger cart.
-        $this->intent($this->items('Fufu with Light Soup', 2), ['reward_token' => $token])->assertCreated()->assertJsonPath('intent.total_minor', 6000);
+        $this->intent($this->items('Banku with Tilapia', 2), ['reward_token' => $token])->assertCreated()->assertJsonPath('intent.total_minor', 6000);
     }
 }

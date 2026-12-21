@@ -10,15 +10,6 @@ use Illuminate\Database\Seeder;
 /** Local demo data that mirrors the Next.js demo store (Queeny's Kitchen). Dev only: password is "password". */
 class DemoSeeder extends Seeder
 {
-    /** A real EAN-13: 12 digits plus the check digit, so printed codes actually scan. */
-    private static function ean13(string $base12): string
-    {
-        $sum = 0;
-        foreach (str_split($base12) as $i => $d) $sum += (int) $d * ($i % 2 ? 3 : 1);
-
-        return $base12.((10 - $sum % 10) % 10);
-    }
-
     public function run(): void
     {
         $b = Business::updateOrCreate(['slug' => 'queenzy-kitchen'], [
@@ -37,30 +28,8 @@ class DemoSeeder extends Seeder
             User::updateOrCreate(['email' => $email], ['name' => $name, 'password' => 'password', 'business_id' => $b->id, 'role' => $role]);
         }
 
-        $cats = collect(['Local', 'Rice', 'Grill'])->mapWithKeys(
-            fn ($name, $i) => [$name => $b->categories()->updateOrCreate(['name' => $name], ['sort_order' => $i])->id]
-        );
-
-        // Ghanaian dishes. Prices are in cedis (GH₵). Photos are left empty on purpose: upload a real photo of each
-        // dish from Menu, so the storefront shows your own food rather than stock pictures.
-        $menu = [
-            ['Waakye with Beef', 40, 'Local', 'Waakye with stew, gari, boiled egg and beef.'],
-            ['Banku with Tilapia', 60, 'Local', 'Banku with grilled tilapia and hot pepper.'],
-            ['Kenkey with Fried Fish', 35, 'Local', 'Ga kenkey with fried fish, shito and pepper.'],
-            ['Fufu with Light Soup', 45, 'Local', 'Fufu with goat light soup.'],
-            ['Groundnut Soup with Chicken', 50, 'Local', 'Creamy groundnut soup with chicken, served with rice balls.'],
-            ['Red Red', 35, 'Local', 'Fried plantain and beans in palm oil stew.'],
-            ['Kelewele', 15, 'Local', 'Spiced fried plantain cubes.'],
-            ['Jollof Rice with Chicken', 45, 'Rice', 'Smoky party jollof with a grilled chicken leg.'],
-            ['Fried Rice with Chicken', 50, 'Rice', 'Fried rice with vegetables and chicken.'],
-            ['Grilled Quarter Chicken', 80, 'Grill', 'Charcoal grilled quarter chicken with pepper sauce.'],
-        ];
-        foreach ($menu as $i => [$name, $price, $cat, $desc]) {
-            $b->products()->updateOrCreate(['name' => $name], [
-                'price' => $price, 'category_id' => $cats[$cat], 'image_url' => null, 'description' => $desc, 'sort_order' => $i,
-                'barcode' => self::ean13('6001000000'.str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)), 'station' => ['Grill' => 'grill'][$cat] ?? 'pots',
-            ]);
-        }
+        // 12 Ghanaian plates, no stock photos: upload real photos from Menu.
+        \App\Support\GhanaMenu::load($b);
         foreach ([['Pepper', 3], ['Fried Egg', 5], ['Extra Rice', 15], ['Plantain', 10]] as $i => [$name, $price]) {
             $b->products()->updateOrCreate(['name' => $name], ['price' => $price, 'is_extra' => true, 'sort_order' => 100 + $i]);
         }

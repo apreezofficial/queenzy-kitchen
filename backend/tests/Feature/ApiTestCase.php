@@ -16,6 +16,12 @@ abstract class ApiTestCase extends TestCase
     {
         parent::setUp();
         $this->seed(DemoSeeder::class);
+
+        // Test fixtures: a plain GH₵40 "Banku", and the prep stations the kitchen tests expect.
+        $biz = \App\Models\Business::where('slug', 'queenzy-kitchen')->firstOrFail();
+        $biz->products()->create(['name' => 'Banku', 'price' => 40, 'station' => 'pots', 'sort_order' => 99, 'barcode' => \App\Support\GhanaMenu::ean13('600100000099')]);
+        Product::where('name', 'Fried Rice with Chicken')->update(['station' => 'grill']);
+        Product::where('name', 'Jollof Rice with Chicken')->update(['station' => 'wok']);
     }
 
     /** Bearer headers for a user. Resets the cached guard so switching users inside one test really switches. */

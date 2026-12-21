@@ -75,7 +75,7 @@ class DashboardTest extends ApiTestCase
         $owner = $this->owner();
         $this->app['auth']->forgetGuards();
 
-        $body = fn (int $pct) => ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken'), 'discount' => ['type' => 'percent', 'value' => $pct, 'reason' => 'Regular guest']];
+        $body = fn (int $pct) => ['method' => 'cash', 'items' => $this->items('Grilled Quarter Chicken', 2), 'discount' => ['type' => 'percent', 'value' => $pct, 'reason' => 'Regular guest']];
         $this->postJson('/api/dashboard/orders', $body(25), $waiter)->assertForbidden();
         $this->app['auth']->forgetGuards();
         $this->postJson('/api/dashboard/orders', $body(5), $waiter)->assertCreated()->assertJsonPath('data.total_minor', 15200);
@@ -88,7 +88,7 @@ class DashboardTest extends ApiTestCase
     {
         $h = $this->owner();
         $this->postJson('/api/dashboard/shift/open', ['float_minor' => 0], $h);
-        $order = $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Jollof Rice with Chicken')], $h)->json('data');
+        $order = $this->postJson('/api/dashboard/orders', ['method' => 'cash', 'items' => $this->items('Grilled Quarter Chicken', 2)], $h)->json('data');
         $url = "/api/dashboard/orders/{$order['id']}/refund";
 
         $biz = Business::where('slug', 'queenzy-kitchen')->first();
